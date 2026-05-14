@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Athens Marathon Sub4</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0D0D0D;--ink2:#3A3A3A;--ink3:#767676;
+  --paper:#F8F6F2;--card:#FFFFFF;--border:#E8E3DA;--border2:#D4CEC4;
+  --gold:#D4A017;--gold2:#F0C040;--gold-bg:#FDF8ED;--gold-border:rgba(212,160,23,.25);
+  --red:#C0392B;--red-bg:#FDF0EE;--red-border:rgba(192,57,43,.2);
+  --teal:#0E7C7B;--teal-bg:#E8F5F5;--teal-border:rgba(14,124,123,.2);
+  --blue:#1565C0;--blue-bg:#E8F0FE;--blue-border:rgba(21,101,192,.2);
+  --purple:#6B21A8;--purple-bg:#F3E8FF;--purple-border:rgba(107,33,168,.2);
+  --green:#166534;--green-bg:#F0FDF4;--green-border:rgba(22,101,52,.2);
+  --r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --ink:#F0EDE8;--ink2:#B0ACA6;--ink3:#706C66;
+  --paper:#111010;--card:#1A1917;--border:#2A2825;--border2:#3A3835;
+  --gold-bg:#1A1500;--red-bg:#1A0A08;--teal-bg:#071414;--blue-bg:#080E1A;--purple-bg:#100818;--green-bg:#071208;
+  --gold:#F0C040;--gold2:#FFD84D;
+}}
+html,body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;font-size:14px}
+
+/* ── TOPBAR ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:52px;background:var(--ink);position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-icon{width:28px;height:28px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;letter-spacing:1px;line-height:1}
+.logo-sub{font-size:9px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-weight:600;display:block;margin-top:-2px}
+.topbar-r{display:flex;align-items:center;gap:6px}
+.cd-chip{display:flex;align-items:center;gap:4px;padding:4px 10px;background:rgba(212,160,23,.15);border:1px solid var(--gold-border);border-radius:999px;font-size:11px;color:var(--gold2);font-weight:600}
+.btn-share{display:flex;align-items:center;gap:5px;padding:5px 12px;background:var(--gold);color:var(--ink);border:none;border-radius:var(--r-sm);font-size:11px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:.02em}
+
+/* ── NAV ── */
+.nav{display:flex;gap:1px;padding:8px 14px;overflow-x:auto;scrollbar-width:none;background:var(--card);border-bottom:1px solid var(--border)}
+.nav::-webkit-scrollbar{display:none}
+.nb{display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:var(--r-sm);font-size:12px;font-weight:500;color:var(--ink3);background:transparent;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;border:none;transition:all .15s}
+.nb:hover{background:var(--paper);color:var(--ink2)}
+.nb.active{background:var(--gold-bg);color:var(--gold);font-weight:600}
+.nb i{font-size:14px}
+
+.vbanner{display:none;align-items:center;gap:8px;padding:8px 16px;background:var(--purple-bg);border-bottom:1px solid var(--purple-border);font-size:12px;color:var(--purple)}
+.vbanner.on{display:flex}
+
+/* ── LAYOUT ── */
+.main{max-width:740px;margin:0 auto;padding:16px}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin-bottom:12px}
+.card-xl{border-radius:var(--r-xl);padding:20px}
+.sec-label{font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.sec-label i{font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:480px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+
+/* ── STAT TILES ── */
+.tile{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:14px}
+.tile .tv{font-size:24px;font-weight:700;color:var(--ink);font-family:'Bebas Neue',sans-serif;letter-spacing:.5px;line-height:1}
+.tile .tl{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.tile .td{font-size:11px;color:var(--teal);margin-top:3px;font-weight:500}
+.tile.gold{background:var(--gold-bg);border-color:var(--gold-border)}
+.tile.gold .tv{color:var(--gold)}
+
+/* ── HERO ── */
+.hero{background:var(--ink);border-radius:var(--r-xl);padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(212,160,23,.08)}
+.hero::after{content:'';position:absolute;bottom:-40px;right:20px;width:100px;height:100px;border-radius:50%;background:rgba(212,160,23,.05)}
+.hero h2{font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;letter-spacing:.5px;line-height:1.1}
+.hero p{font-size:11px;color:rgba(255,255,255,.5);margin-top:3px}
+.hero-cd .big{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--gold);line-height:1;text-align:right}
+.hero-cd .lbl{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;text-align:right}
+.hero-target{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:4px 10px;background:rgba(212,160,23,.15);border:1px solid rgba(212,160,23,.3);border-radius:999px;font-size:11px;color:var(--gold2);font-weight:600}
+.prog-wrap{margin-top:12px}
+.prog-row{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.4);margin-bottom:4px}
+.prog-outer{background:rgba(255,255,255,.1);border-radius:999px;height:4px;overflow:hidden}
+.prog-inner{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .8s}
+
+/* ── WEEK STRIP ── */
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:14px}
+.dc{background:var(--card);border:1px solid var(--border);border-radius:var(--r-sm);padding:6px 3px;text-align:center;position:relative;min-height:54px}
+.dc.today{border-color:var(--gold);background:var(--gold-bg)}
+.dc.done{border-color:var(--teal);background:var(--teal-bg)}
+.dc.done::after{content:'✓';position:absolute;top:2px;right:3px;font-size:8px;color:var(--teal);font-weight:700}
+.dc.off{opacity:.35}
+.dc .dn{font-size:8px;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.dc .dd{font-size:13px;font-weight:700;color:var(--ink)}
+.dc .dt{font-size:8px;color:var(--gold);margin-top:1px;font-weight:600}
+
+/* ── UPCOMING WORKOUT CARD ── */
+.wk-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:0;margin-bottom:10px;overflow:hidden;cursor:pointer;transition:all .18s}
+.wk-card:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.wk-card.today-wk{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,.12)}
+.wk-card.postponed{opacity:.6;border-style:dashed}
+.wk-top{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.wk-ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ico-easy{background:#E8F5F5;color:#0E7C7B}
+.ico-tempo{background:#FFF3E0;color:#E65100}
+.ico-long{background:#E8F0FE;color:#1565C0}
+.ico-intervals{background:var(--purple-bg);color:var(--purple)}
+.wk-body{flex:1;min-width:0}
+.wk-name{font-size:14px;font-weight:700;color:var(--ink)}
+.wk-sub{font-size:11px;color:var(--ink3);margin-top:2px}
+.wk-right{text-align:right;flex-shrink:0}
+.wk-km{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--ink);letter-spacing:.5px;line-height:1}
+.wk-km span{font-size:11px;font-family:'Inter',sans-serif;color:var(--ink3);font-weight:400}
+.wk-chips{display:flex;gap:5px;padding:0 16px 12px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:600}
+.chip-gold{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-border)}
+.chip-teal{background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal-border)}
+.chip-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+.chip-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.chip-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.chip-purple{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border)}
+.chip-grey{background:var(--border);color:var(--ink3)}
+.wk-today-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;background:var(--gold);color:var(--ink);border-radius:999px;font-size:10px;font-weight:700}
+
+/* ── WORKOUT DETAIL MODAL ── */
+.modal-bd{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:400;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-bd.on{display:flex}
+@media(min-width:600px){.modal-bd{align-items:center;padding:20px}}
+.modal{background:var(--card);border-radius:var(--r-xl) var(--r-xl) 0 0;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;padding:20px}
+@media(min-width:600px){.modal{border-radius:var(--r-xl)}}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 16px}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.5px;margin-bottom:4px}
+.modal-date{font-size:12px;color:var(--ink3);margin-bottom:16px}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+@media(max-width:400px){.detail-grid{grid-template-columns:repeat(2,1fr)}}
+.dg-cell{background:var(--paper);border-radius:var(--r-sm);padding:10px 12px;border:1px solid var(--border)}
+.dg-val{font-size:18px;font-weight:700;color:var(--ink);font-family:'Bebas Neue',sans-serif;letter-spacing:.3px}
+.dg-lbl{font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.dg-cell.gold-cell{background:var(--gold-bg);border-color:var(--gold-border)}
+.dg-cell.gold-cell .dg-val{color:var(--gold)}
+.workout-desc{background:var(--paper);border-radius:var(--r-md);padding:14px;margin-bottom:14px;font-size:13px;color:var(--ink2);line-height:1.7;border:1px solid var(--border)}
+.workout-desc strong{color:var(--ink);font-weight:600}
+.struct-title{font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.struct-item{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:var(--r-sm);margin-bottom:5px;border:1px solid var(--border)}
+.struct-item.active-phase{background:var(--gold-bg);border-color:var(--gold-border)}
+.struct-item.rec-phase{background:var(--teal-bg);border-color:var(--teal-border)}
+.struct-item.warm-phase{background:var(--green-bg);border-color:var(--green-border)}
+.struct-num{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.struct-text{flex:1;font-size:12px;color:var(--ink2);line-height:1.5}
+.struct-text strong{color:var(--ink);font-weight:600}
+.modal-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn-primary{flex:1;padding:11px;background:var(--gold);color:var(--ink);border:none;border-radius:var(--r-md);font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;min-width:120px}
+.btn-primary:hover{background:var(--gold2)}
+.btn-secondary{padding:11px 14px;background:var(--paper);color:var(--ink2);border:1px solid var(--border2);border-radius:var(--r-md);font-size:12px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:5px}
+.btn-secondary:hover{background:var(--border)}
+.btn-danger{padding:11px 14px;background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);border-radius:var(--r-md);font-size:12px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:5px}
+
+/* ── EDIT WORKOUT STRUCTURE ── */
+.edit-struct{display:none;background:var(--paper);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;margin-top:12px}
+.edit-struct.on{display:block}
+.edit-struct h4{font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.es-row{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.es-label{font-size:11px;color:var(--ink3);min-width:90px;font-weight:500}
+.es-input{font-family:'Inter',sans-serif;font-size:12px;padding:6px 9px;border:1px solid var(--border2);border-radius:var(--r-sm);background:var(--card);color:var(--ink);outline:none;width:90px}
+.es-input:focus{border-color:var(--gold)}
+.es-unit{font-size:11px;color:var(--ink3)}
+
+/* ── RESCHEDULE ── */
+.reschedule-wrap{display:none;background:var(--paper);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;margin-top:10px}
+.reschedule-wrap.on{display:block}
+.reschedule-wrap h4{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.date-pick-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.date-pick-row input[type=date]{font-family:'Inter',sans-serif;font-size:12px;padding:7px 10px;border:1px solid var(--border2);border-radius:var(--r-sm);background:var(--card);color:var(--ink);outline:none}
+.date-pick-row input[type=date]:focus{border-color:var(--gold)}
+
+/* ── FORM ── */
+.fl{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.fl label{font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em}
+.fl input,.fl select,.fl textarea{font-family:'Inter',sans-serif;font-size:13px;padding:8px 10px;border:1px solid var(--border2);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);outline:none;transition:border-color .15s}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--gold)}
+.fl textarea{resize:vertical;min-height:60px}
+.btn-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn-p{padding:9px 18px;background:var(--gold);color:var(--ink);border:none;border-radius:var(--r-sm);font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-p:hover{background:var(--gold2)}
+.btn-g{padding:9px 14px;background:transparent;color:var(--ink2);border:1px solid var(--border2);border-radius:var(--r-sm);font-size:12px;cursor:pointer;font-family:'Inter',sans-serif}
+.ok-msg{font-size:12px;color:var(--teal);margin-top:8px;display:none;font-weight:500}
+.err-msg{font-size:12px;color:var(--red);margin-top:8px;display:none}
+.feel-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.feel-opt{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--border2);border-radius:999px;cursor:pointer;font-size:12px;color:var(--ink2);transition:all .15s;user-select:none}
+.feel-opt:hover{border-color:var(--gold)}
+.feel-opt.active{border-color:var(--gold);background:var(--gold-bg);color:var(--gold);font-weight:600}
+
+/* ── PHOTO ── */
+.photo-drop{border:2px dashed var(--border2);border-radius:var(--r-lg);padding:16px;text-align:center;cursor:pointer;transition:all .2s;background:var(--paper)}
+.photo-drop:hover,.photo-drop.drag{border-color:var(--gold);background:var(--gold-bg)}
+.photo-drop p{font-size:11px;color:var(--ink3);margin-top:6px;line-height:1.5}
+.pd-icon{font-size:28px;color:var(--gold)}
+.photo-add-btn{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:6px 14px;background:var(--gold);color:var(--ink);border:none;border-radius:var(--r-sm);font-size:11px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.photo-thumb{position:relative;border-radius:var(--r-sm);overflow:hidden;aspect-ratio:9/16;background:#111;border:1px solid var(--border)}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-thumb .rm-btn{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.65);border:none;color:#fff;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center}
+.photo-thumb .ph-n{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.5);color:#fff;font-size:9px;padding:3px 5px;text-align:center}
+
+/* ── AI ── */
+.ai-loading{display:none;text-align:center;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg)}
+.ai-loading.on{display:block}
+.spinner{width:28px;height:28px;border:3px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-loading p{font-size:12px;color:var(--ink2)}
+.ld-step{font-size:11px;color:var(--ink3);margin-top:3px}
+.ai-bar{display:none;align-items:center;gap:8px;padding:9px 12px;background:var(--gold-bg);border:1px solid var(--gold-border);border-radius:var(--r-sm);margin-bottom:12px;font-size:12px;color:var(--gold);font-weight:500}
+.ai-bar.on{display:flex}
+.tip{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:var(--r-sm);border:1px solid var(--border);margin-bottom:6px;font-size:12px}
+.tip.good{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
+.tip.warn{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
+.tip.info{background:var(--blue-bg);border-color:var(--blue-border);color:var(--blue)}
+.tip i{font-size:14px;flex-shrink:0;margin-top:1px}
+.narrative{font-size:12px;color:var(--ink2);line-height:1.75;padding:12px;background:var(--paper);border-radius:var(--r-sm);margin-bottom:10px;border:1px solid var(--border)}
+
+/* ── LOG ── */
+.log-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;margin-bottom:10px}
+.li-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.li-type{font-size:14px;font-weight:700;color:var(--ink)}
+.li-date{font-size:11px;color:var(--ink3)}
+.li-metrics{display:flex;gap:14px;flex-wrap:wrap}
+.li-m{font-size:11px;color:var(--ink2)}
+.li-m span{font-weight:600;color:var(--ink)}
+.li-note{font-size:11px;color:var(--ink3);margin-top:5px;font-style:italic}
+.li-tag{display:inline-flex;align-items:center;gap:4px;font-size:9px;padding:2px 7px;border-radius:999px;margin-top:5px;font-weight:600}
+.tag-watch{color:var(--teal);background:var(--teal-bg);border:1px solid var(--teal-border)}
+.tag-import{color:var(--blue);background:var(--blue-bg);border:1px solid var(--blue-border)}
+
+/* ── COMMENTS ── */
+.comments-wrap{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.c-label{font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px}
+.comment{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
+.c-av{width:26px;height:26px;border-radius:50%;background:var(--gold-bg);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--gold);flex-shrink:0;border:1px solid var(--gold-border)}
+.c-bub{flex:1;background:var(--paper);border-radius:0 var(--r-sm) var(--r-sm) var(--r-sm);padding:7px 10px;border:1px solid var(--border)}
+.c-author{font-size:11px;font-weight:700;color:var(--ink)}
+.c-text{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.5}
+.c-time{font-size:10px;color:var(--ink3);margin-top:2px}
+.c-name-row{display:flex;gap:6px;margin-bottom:5px}
+.c-name-row input,.c-row input{font-family:'Inter',sans-serif;font-size:12px;padding:7px 10px;border:1px solid var(--border2);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);outline:none}
+.c-name-row input:focus,.c-row input:focus{border-color:var(--gold)}
+.c-name-row input{width:140px}
+.c-row{display:flex;gap:6px}
+.c-row input{flex:1}
+.c-row button{padding:7px 12px;background:var(--gold);color:var(--ink);border:none;border-radius:var(--r-sm);font-size:11px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif}
+.no-comments{font-size:11px;color:var(--ink3);font-style:italic;margin-bottom:6px}
+
+/* ── PIANO ── */
+.pw{margin-bottom:10px}
+.pw-h{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;align-items:center}
+.pw-curr-label{font-size:10px;color:var(--gold);font-weight:700;background:var(--gold-bg);padding:2px 7px;border-radius:999px;border:1px solid var(--gold-border)}
+.pw-g{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.pwd{background:var(--card);border:1px solid var(--border);border-radius:var(--r-sm);padding:7px 6px;text-align:center}
+.pwd .pdn{font-size:9px;color:var(--ink3)}
+.pwd .pdk{font-size:12px;font-weight:700;margin:2px 0}
+.pwd .pdt{font-size:9px;color:var(--ink3)}
+.pwd.done-wk{border-color:var(--teal);background:var(--teal-bg)}
+.pwd.curr-wk{border-color:var(--gold)}
+
+/* ── NOTIF ── */
+.nr{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:12px 14px;margin-bottom:7px}
+.nr-ico{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.nr-info{flex:1}
+.nrt{font-size:13px;font-weight:600;color:var(--ink)}
+.nrd{font-size:11px;color:var(--ink3)}
+.toggle{position:relative;width:38px;height:20px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.tsl{position:absolute;inset:0;border-radius:999px;background:var(--border2);cursor:pointer;transition:.2s}
+.tsl::before{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.toggle input:checked+.tsl{background:var(--gold)}
+.toggle input:checked+.tsl::before{transform:translateX(18px)}
+
+/* ── SHARE MODAL ── */
+.share-modal-bd{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
+.share-modal-bd.on{display:flex}
+.share-modal{background:var(--card);border-radius:var(--r-xl);padding:22px;max-width:380px;width:100%;border:1px solid var(--border)}
+.share-modal h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.5px;margin-bottom:6px}
+.share-modal p{font-size:12px;color:var(--ink2);line-height:1.6;margin-bottom:14px}
+.sh-url{background:var(--paper);border:1px solid var(--border);border-radius:var(--r-sm);padding:9px 11px;font-size:11px;color:var(--ink3);word-break:break-all;margin-bottom:12px;max-height:70px;overflow-y:auto;font-family:monospace;line-height:1.5}
+.sh-link-row{display:flex;gap:6px;margin-bottom:14px}
+.sh-link-row input{flex:1;font-family:'Inter',sans-serif;font-size:12px;padding:8px 10px;border:1px solid var(--border2);border-radius:var(--r-sm);background:var(--paper);color:var(--ink)}
+.copy-btn{padding:8px 12px;background:var(--gold);color:var(--ink);border:none;border-radius:var(--r-sm);font-size:12px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap}
+.sh-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:10px;border-top:1px solid var(--border)}
+.sh-s{text-align:center}
+.shv{font-size:18px;font-weight:700;color:var(--ink);font-family:'Bebas Neue',sans-serif;letter-spacing:.5px}
+.shl{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;margin-bottom:14px}
+.tab{flex:1;padding:8px;font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--paper);color:var(--ink3);cursor:pointer;text-align:center;font-family:'Inter',sans-serif;transition:all .15s}
+.tab.active{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.tabcontent{display:none}
+.tabcontent.on{display:block}
+.import-area{font-family:'Courier New',monospace;font-size:11px;min-height:140px;resize:vertical;line-height:1.6}
+.import-hint{font-size:11px;color:var(--ink3);margin-top:8px;line-height:1.65;background:var(--paper);padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--border)}
+.import-hint strong{color:var(--ink2)}
+
+/* ── INSIGHTS ── */
+.ins-kpi{padding:12px 10px;text-align:center;border-right:1px solid var(--border)}
+.ins-kpi:last-child{border-right:none}
+.ins-kpi .ik-val{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.5px;line-height:1;color:var(--ink)}
+.ins-kpi .ik-lbl{font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-top:3px}
+.ins-kpi .ik-delta{font-size:10px;font-weight:700;margin-top:3px}
+.delta-up{color:var(--green)}
+.delta-dn{color:var(--red)}
+.delta-eq{color:var(--ink3)}
+.trend-row{display:flex;align-items:center;gap:10px}
+.trend-label{font-size:11px;color:var(--ink2);font-weight:500;min-width:110px;flex-shrink:0}
+.trend-bar-wrap{flex:1;background:var(--border);border-radius:999px;height:6px;overflow:hidden;position:relative}
+.trend-bar{height:100%;border-radius:999px;transition:width .6s}
+.trend-bar.bar-gold{background:var(--gold)}
+.trend-bar.bar-teal{background:var(--teal)}
+.trend-bar.bar-blue{background:var(--blue)}
+.trend-bar.bar-purple{background:var(--purple)}
+.trend-val{font-size:11px;font-weight:700;color:var(--ink);min-width:54px;text-align:right;flex-shrink:0}
+.trend-arrow{font-size:13px;flex-shrink:0}
+
+.empty-st i{font-size:36px;display:block;margin-bottom:8px}
+.empty-st p{font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-icon">🏛️</div>
+    <div>
+      <div class="logo-text">Athens Marathon</div>
+      <span class="logo-sub">Sub 4 Hours</span>
+    </div>
+  </div>
+  <div class="topbar-r">
+    <div class="cd-chip"><i class="ti ti-flag-3" style="font-size:12px"></i>&nbsp;<span id="cd-days">—</span>gg</div>
+    <button class="btn-share" onclick="openShare()"><i class="ti ti-share" style="font-size:13px"></i> Condividi</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nb active" onclick="go('dashboard',this)"><i class="ti ti-layout-dashboard"></i> Dashboard</button>
+  <button class="nb" onclick="go('registra',this)"><i class="ti ti-plus"></i> Registra</button>
+  <button class="nb" onclick="go('log',this)"><i class="ti ti-list-check"></i> Log</button>
+  <button class="nb" onclick="go('piano',this)"><i class="ti ti-calendar-week"></i> Piano</button>
+  <button class="nb" id="nb-notif" onclick="go('notifiche',this)"><i class="ti ti-bell"></i> Notifiche</button>
+</nav>
+
+<div class="vbanner" id="vbanner">
+  <i class="ti ti-eye"></i>&nbsp;Segui i progressi di&nbsp;<strong id="vname">Atleta</strong>&nbsp;— modalità visualizzatore
+</div>
+
+<main class="main">
+
+<!-- ══ DASHBOARD ══ -->
+<section id="s-dashboard" class="sec on">
+  <div class="hero">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between">
+      <div>
+        <h2>Ciao, <span id="athlete-disp">Campione</span>!</h2>
+        <p>Maratona di Atene · 7 Novembre 2026</p>
+        <div class="hero-target"><i class="ti ti-target" style="font-size:12px"></i> Obiettivo: Sub 4:00:00 · Passo max 5:41/km</div>
+        <div class="prog-wrap" style="min-width:180px">
+          <div class="prog-row"><span>Preparazione</span><span id="prog-pct">0%</span></div>
+          <div class="prog-outer"><div class="prog-inner" id="prog-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="hero-cd">
+        <div class="big" id="hero-cd">—</div>
+        <div class="lbl">giorni</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g4" style="margin-bottom:14px">
+    <div class="tile"><div class="tv" id="s-km">0</div><div class="tl">km totali</div><div class="td" id="s-kmw">+0 sett.</div></div>
+    <div class="tile"><div class="tv" id="s-out">0</div><div class="tl">uscite</div></div>
+    <div class="tile"><div class="tv" id="s-streak">0🔥</div><div class="tl">streak</div></div>
+    <div class="tile gold"><div class="tv" id="s-long">0km</div><div class="tl">lungo max</div></div>
+  </div>
+
+  <div class="sec-label"><i class="ti ti-calendar"></i> Settimana corrente</div>
+  <div class="week-strip" id="week-strip"></div>
+
+  <div class="sec-label"><i class="ti ti-player-play"></i> Prossimi allenamenti — clicca per dettagli</div>
+  <div id="upcoming"></div>
+
+  <div class="sec-label" style="margin-top:4px"><i class="ti ti-chart-line"></i> I tuoi trend</div>
+  <div id="insights-card" class="card" style="padding:0;overflow:hidden">
+    <!-- header -->
+    <div style="padding:14px 16px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+      <div style="font-size:13px;font-weight:700;color:var(--ink)">Analisi progressi</div>
+      <div id="insights-period" style="font-size:11px;color:var(--ink3)"></div>
+    </div>
+    <!-- KPI row -->
+    <div id="insights-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)"></div>
+    <!-- Trend rows -->
+    <div id="insights-trends" style="padding:12px 16px;display:flex;flex-direction:column;gap:10px"></div>
+    <!-- Empty state -->
+    <div id="insights-empty" style="display:none;padding:24px;text-align:center;color:var(--ink3);font-size:12px">
+      <i class="ti ti-chart-line" style="font-size:28px;display:block;margin-bottom:8px;opacity:.4"></i>
+      Registra almeno 3 allenamenti per vedere i tuoi trend
+    </div>
+  </div>
+</section>
+
+<!-- ══ REGISTRA ══ -->
+<section id="s-registra" class="sec">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('form',this)"><i class="ti ti-pencil"></i> Nuovo allenamento</button>
+    <button class="tab" onclick="switchTab('bulk',this)"><i class="ti ti-list"></i> Importa passati</button>
+  </div>
+  <div id="t-form" class="tabcontent on">
+    <div class="card card-xl" style="margin-bottom:12px">
+      <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px">Foto Apple Watch <span style="font-size:11px;color:var(--ink3);font-weight:400">(opzionale — l'AI pre-compila i campi)</span></div>
+      <div id="photo-drop" class="photo-drop" onclick="document.getElementById('fi').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="dropFile(event)">
+        <div class="pd-icon"><i class="ti ti-device-watch"></i></div>
+        <p>Trascina screenshot o clicca per scegliere<br>Puoi caricare più foto dello stesso allenamento</p>
+        <button class="photo-add-btn" onclick="event.stopPropagation();document.getElementById('fi').click()"><i class="ti ti-photo-plus"></i> Scegli foto</button>
+      </div>
+      <input type="file" id="fi" accept="image/*" multiple style="display:none" onchange="filesSelected(event)">
+      <div id="photo-grid" class="photo-grid" style="display:none"></div>
+      <div id="add-more-wrap" style="display:none;margin-bottom:6px">
+        <button class="btn-g" style="font-size:11px;padding:5px 11px" onclick="document.getElementById('fi').click()"><i class="ti ti-plus"></i> Altra foto</button>
+      </div>
+      <div id="analyze-wrap" style="display:none;margin-top:4px">
+        <button class="btn-p" onclick="runAI()" style="font-size:12px;padding:8px 16px"><i class="ti ti-brain"></i> Analizza con AI</button>
+      </div>
+      <div class="ai-loading" id="ai-loading"><div class="spinner"></div><p>Analisi in corso...</p><div class="ld-step" id="ld-step">Lettura parametri</div></div>
+    </div>
+    <div class="ai-bar" id="prefill-bar"><i class="ti ti-sparkles"></i><span id="prefill-msg">Campi pre-compilati — controlla e modifica</span></div>
+    <div class="card card-xl">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.5px;margin-bottom:14px">Dettagli allenamento</div>
+      <div class="g2">
+        <div class="fl"><label>Data</label><input type="date" id="f-data"></div>
+        <div class="fl"><label>Tipo</label>
+          <select id="f-tipo"><option value="">— seleziona —</option><option>Corsa lenta</option><option>Corsa a ritmo (tempo)</option><option>Lungo domenicale</option><option>Ripetute / Interval</option><option>Cross-training</option><option>Camminata / Hiking</option><option>Riposo attivo</option></select>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="fl"><label>Distanza (km)</label><input type="number" id="f-km" min="0" step="0.1" placeholder="12.5"></div>
+        <div class="fl"><label>Durata (min)</label><input type="number" id="f-min" placeholder="65"></div>
+        <div class="fl"><label>Passo medio</label><input type="text" id="f-passo" placeholder="5:41"></div>
+      </div>
+      <div class="g3">
+        <div class="fl"><label>FC media (bpm)</label><input type="number" id="f-hr" placeholder="148"></div>
+        <div class="fl"><label>FC max (bpm)</label><input type="number" id="f-hrmax" placeholder="172"></div>
+        <div class="fl"><label>Calorie (kcal)</label><input type="number" id="f-cal" placeholder="620"></div>
+      </div>
+      <div class="fl">
+        <label>Come ti sei sentito?</label>
+        <div class="feel-row">
+          <label class="feel-opt" onclick="setFeel(this,'😤 Faticoso')"><span>😤 Faticoso</span></label>
+          <label class="feel-opt" onclick="setFeel(this,'😐 Nella norma')"><span>😐 Nella norma</span></label>
+          <label class="feel-opt active" onclick="setFeel(this,'😊 Bene')"><span>😊 Bene</span></label>
+          <label class="feel-opt" onclick="setFeel(this,'🔥 Ottimo')"><span>🔥 Ottimo</span></label>
+        </div>
+      </div>
+      <div class="fl" style="margin-top:4px"><label>Note</label><textarea id="f-note" placeholder="Percorso, condizioni, sensazioni..."></textarea></div>
+      <div class="btn-row">
+        <button class="btn-p" onclick="saveWorkout()"><i class="ti ti-device-floppy"></i> Salva allenamento</button>
+        <button class="btn-g" onclick="resetForm()">Annulla</button>
+      </div>
+      <div class="ok-msg" id="save-ok">✓ Allenamento salvato!</div>
+    </div>
+    <div id="ai-feedback" style="display:none">
+      <div class="card card-xl">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div style="width:32px;height:32px;border-radius:8px;background:var(--gold-bg);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:15px"><i class="ti ti-brain"></i></div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.5px">Analisi AI</div>
+        </div>
+        <div class="narrative" id="ai-narr"></div>
+        <div id="ai-tips"></div>
+      </div>
+    </div>
+  </div>
+  <div id="t-bulk" class="tabcontent">
+    <div class="card card-xl">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.5px;margin-bottom:6px">Importa allenamenti passati</div>
+      <p style="font-size:12px;color:var(--ink2);margin-bottom:12px;line-height:1.65">Incolla la lista dei vecchi allenamenti in testo libero. L'AI interpreta e importa tutto.</p>
+      <div class="fl"><label>Lista allenamenti (un allenamento per riga)</label>
+        <textarea class="import-area" id="bulk-text" placeholder="Esempi:
+10/03/2025 - Corsa lenta 12km 1h10min passo 5:50
+15/03 lungo 20km 1h55 FC 145 bpm ottimo
+22/03 tempo run 10k 48min passo 4:48
+28/03 cross-training bici 45min
+05/04 ripetute 8x800m totale 10km passo 4:30"></textarea>
+      </div>
+      <div class="import-hint"><strong>Formato libero:</strong> scrivi data, tipo, km, durata, passo, FC e note come vuoi. Anno mancante = 2025. Duplicati ignorati.</div>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn-p" onclick="bulkImport()"><i class="ti ti-robot"></i> Importa con AI</button>
+        <button class="btn-g" onclick="document.getElementById('bulk-text').value=''">Pulisci</button>
+      </div>
+      <div class="ok-msg" id="bulk-ok"></div>
+      <div class="err-msg" id="bulk-err"></div>
+      <div class="ai-loading" id="bulk-ld" style="padding:20px 0"><div class="spinner"></div><p>Importazione in corso...</p><div class="ld-step" id="bulk-step">Analisi del testo...</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LOG ══ -->
+<section id="s-log" class="sec">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+    <div class="sec-label" style="margin-bottom:0"><i class="ti ti-list-check"></i> Allenamenti registrati</div>
+    <div style="font-size:11px;color:var(--ink3)" id="log-count"></div>
+  </div>
+  <div id="log-list"></div>
+  <div class="empty-st" id="log-empty" style="display:none"><i class="ti ti-run"></i><p>Nessun allenamento ancora.<br>Vai su <strong>Registra</strong> per aggiungerne uno.</p></div>
+</section>
+
+<!-- ══ PIANO ══ -->
+<section id="s-piano" class="sec">
+  <div class="sec-label"><i class="ti ti-calendar-week"></i> Piano 26 settimane — obiettivo Sub 4h</div>
+  <p style="font-size:12px;color:var(--ink2);margin-bottom:14px;line-height:1.6"><strong>Martedì</strong> corsa media · <strong>Giovedì</strong> lavoro qualità · <strong>Domenica</strong> lungo</p>
+  <div id="piano-wrap"></div>
+</section>
+
+<!-- ══ NOTIFICHE ══ -->
+<section id="s-notifiche" class="sec">
+
+    <div class="card card-xl" style="margin-bottom:12px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <div style="width:38px;height:38px;border-radius:10px;background:var(--gold-bg);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;flex-shrink:0"><i class="ti ti-bell-ringing"></i></div>
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.5px">Notifiche Push</div>
+        <div style="font-size:11px;color:var(--ink3)">Promemoria automatici sul telefono</div>
+      </div>
+    </div>
+    <div id="notif-perm-ok" style="display:none;align-items:center;gap:8px;padding:10px 12px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--r-sm);margin-bottom:12px;font-size:12px;color:var(--green);font-weight:600">
+      <i class="ti ti-circle-check" style="font-size:16px"></i> Notifiche attivate — il sistema di scheduling è operativo
+    </div>
+    <div id="notif-perm-deny" style="display:none;align-items:center;gap:8px;padding:10px 12px;background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--r-sm);margin-bottom:12px;font-size:12px;color:var(--red)">
+      <i class="ti ti-alert-circle" style="font-size:16px"></i> Permesso negato. Vai nelle impostazioni del browser/telefono e abilita le notifiche per questo sito.
+    </div>
+
+    <!-- iPhone warning -->
+    <div style="padding:10px 12px;background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:var(--r-sm);margin-bottom:12px;font-size:12px;color:var(--blue)">
+      <strong>iPhone:</strong> aggiungi prima questa pagina alla <strong>schermata Home</strong> (Safari → icona condividi → "Aggiungi a schermata Home"), poi apri l'app dall'icona e attiva le notifiche da qui.
+    </div>
+
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button class="btn-p" id="notif-btn" onclick="reqNotif()"><i class="ti ti-bell"></i> Attiva notifiche</button>
+      <button class="btn-g" id="notif-test-btn" onclick="sendTestNotif()" style="display:none"><i class="ti ti-send"></i> Invia notifica di prova</button>
+    </div>
+  </div>
+
+  <!-- Promemoria sera prima -->
+  <div class="sec-label"><i class="ti ti-moon"></i> Promemoria sera precedente</div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px">Recap allenamento di domani</div>
+        <div style="font-size:11px;color:var(--ink3);margin-bottom:10px">La sera prima di ogni allenamento ricevi i dettagli completi: tipo, km, passo target, FC e struttura</div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:6px">
+            <span style="font-size:11px;color:var(--ink3)">Orario invio:</span>
+            <input type="time" id="notif-eve-time" value="20:30" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:5px 8px;border:1px solid var(--border2);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);width:100px" onchange="saveNotifSettings()">
+          </div>
+          <label class="toggle" style="margin-top:0"><input type="checkbox" id="notif-eve-on" checked onchange="saveNotifSettings()"><span class="tsl"></span></label>
+        </div>
+      </div>
+      <div style="width:42px;height:42px;border-radius:10px;background:var(--gold-bg);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;flex-shrink:0"><i class="ti ti-moon-stars"></i></div>
+    </div>
+
+    <!-- Anteprima messaggio -->
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+      <div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px">Anteprima notifica</div>
+      <div id="notif-eve-preview" style="background:var(--paper);border:1px solid var(--border);border-radius:var(--r-md);padding:12px;font-size:12px;color:var(--ink2);line-height:1.6"></div>
+    </div>
+  </div>
+
+  <!-- Recap settimanale -->
+  <div class="sec-label"><i class="ti ti-chart-bar"></i> Recap settimanale</div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px">Riepilogo domenica sera</div>
+        <div style="font-size:11px;color:var(--ink3);margin-bottom:10px">Ogni domenica un recap della settimana: km totali, uscite completate, streak e confronto col piano</div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:6px">
+            <span style="font-size:11px;color:var(--ink3)">Orario:</span>
+            <input type="time" id="notif-recap-time" value="21:00" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:5px 8px;border:1px solid var(--border2);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);width:100px" onchange="saveNotifSettings()">
+          </div>
+          <label class="toggle" style="margin-top:0"><input type="checkbox" id="notif-recap-on" checked onchange="saveNotifSettings()"><span class="tsl"></span></label>
+        </div>
+      </div>
+      <div style="width:42px;height:42px;border-radius:10px;background:var(--purple-bg);border:1px solid var(--purple-border);display:flex;align-items:center;justify-content:center;color:var(--purple);font-size:20px;flex-shrink:0"><i class="ti ti-trophy"></i></div>
+    </div>
+
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+      <div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px">Anteprima notifica</div>
+      <div id="notif-recap-preview" style="background:var(--paper);border:1px solid var(--border);border-radius:var(--r-md);padding:12px;font-size:12px;color:var(--ink2);line-height:1.6"></div>
+    </div>
+  </div>
+
+  <!-- Notifica mattino giorno gara -->
+  <div class="sec-label"><i class="ti ti-alarm"></i> Giorno di allenamento</div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px">Sveglia del runner</div>
+        <div style="font-size:11px;color:var(--ink3);margin-bottom:10px">La mattina di ogni allenamento: un breve reminder con l'allenamento del giorno</div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:6px">
+            <span style="font-size:11px;color:var(--ink3)">Orario:</span>
+            <input type="time" id="notif-morn-time" value="07:00" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:5px 8px;border:1px solid var(--border2);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);width:100px" onchange="saveNotifSettings()">
+          </div>
+          <label class="toggle" style="margin-top:0"><input type="checkbox" id="notif-morn-on" checked onchange="saveNotifSettings()"><span class="tsl"></span></label>
+        </div>
+      </div>
+      <div style="width:42px;height:42px;border-radius:10px;background:var(--teal-bg);border:1px solid var(--teal-border);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:20px;flex-shrink:0"><i class="ti ti-sunrise"></i></div>
+    </div>
+  </div>
+
+  <!-- Come funziona -->
+  <div style="padding:12px 14px;background:var(--paper);border:1px solid var(--border);border-radius:var(--r-md);font-size:11px;color:var(--ink3);line-height:1.7">
+    <strong style="color:var(--ink2);display:block;margin-bottom:4px"><i class="ti ti-info-circle"></i> Come funziona lo scheduling</strong>
+    Le notifiche vengono programmate ogni volta che apri l'app. Per riceverle regolarmente, apri l'app almeno una volta al giorno — o aggiungi un segnalibro e aprila ogni mattina. I timer vengono calcolati in base all'orario corrente e all'allenamento successivo nel piano.
+  </div>
+
+</section>
+</main>
+
+<!-- ══ WORKOUT DETAIL MODAL ══ -->
+<div class="modal-bd" id="wk-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div id="modal-inner"></div>
+  </div>
+</div>
+
+<!-- ══ SHARE MODAL ══ -->
+<div class="share-modal-bd" id="share-modal">
+  <div class="share-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3>Condividi progressi</h3>
+      <button onclick="closeShare()" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--ink3)"><i class="ti ti-x"></i></button>
+    </div>
+    <p>Chi riceve questo link vede allenamenti e statistiche e può lasciare commenti — sola lettura.</p>
+    <div class="sh-url" id="sh-url-disp"></div>
+    <div class="sh-link-row"><input type="text" id="sh-url-in" readonly><button class="copy-btn" onclick="copyLink()"><i class="ti ti-copy"></i> Copia</button></div>
+    <div class="sh-stats">
+      <div class="sh-s"><div class="shv" id="sh-km">0</div><div class="shl">km totali</div></div>
+      <div class="sh-s"><div class="shv" id="sh-out">0</div><div class="shl">uscite</div></div>
+      <div class="sh-s"><div class="shv" id="sh-cd">—</div><div class="shl">giorni alla gara</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ CONSTANTS ═══
+var MARATHON   = new Date('2026-11-10'); // Race day from plan
+var PLAN_START = new Date('2026-05-04');
+var TRAIN_DAYS = [2,4,6]; // Tue, Thu, Sat
+var TRAIN_NAMES= {2:'Easy Run',4:'Quality Session',6:'Long Run'};
+var TRAIN_ICONS= {2:'ico-easy',4:'ico-intervals',6:'ico-long'};
+var TRAIN_DAYS_IT = {2:'Facile',4:'Qualità',6:'Lungo'};
+// km per week [domenica-lungo, martedi-media, giovedi-qualità]
+var PLAN_BY_DATE = {
+  "2026-05-05": {type:"easy",km:7,details:"7 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-05-07": {type:"quality",km:2,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown",hr:"150-160 bpm"},
+  "2026-05-09": {type:"long",km:19,details:"19 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-05-12": {type:"easy",km:8,details:"8 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-05-14": {type:"quality",km:2,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown",hr:"150-160 bpm"},
+  "2026-05-16": {type:"long",km:20,details:"20 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-05-19": {type:"easy",km:9,details:"9 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-05-21": {type:"quality",km:2,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown",hr:"150-160 bpm"},
+  "2026-05-23": {type:"long",km:21,details:"21 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-05-26": {type:"easy",km:7,details:"7 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-05-28": {type:"quality",km:2,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown",hr:"150-160 bpm"},
+  "2026-05-30": {type:"long",km:17,details:"17 km recovery long run + hydration + gel",hr:"135-145 bpm"},
+  "2026-06-02": {type:"easy",km:8,details:"8 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-06-04": {type:"quality",km:2,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown",hr:"150-160 bpm"},
+  "2026-06-06": {type:"long",km:22,details:"22 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-06-09": {type:"easy",km:9,details:"9 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-06-11": {type:"quality",km:2,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown",hr:"150-160 bpm"},
+  "2026-06-13": {type:"long",km:22,details:"22 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-06-16": {type:"easy",km:7,details:"7 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-06-18": {type:"quality",km:2,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown",hr:"150-160 bpm"},
+  "2026-06-20": {type:"long",km:22,details:"22 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-06-23": {type:"easy",km:8,details:"8 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-06-25": {type:"quality",km:2,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown",hr:"150-160 bpm"},
+  "2026-06-27": {type:"long",km:17,details:"17 km recovery long run + hydration + gel",hr:"135-145 bpm"},
+  "2026-06-30": {type:"easy",km:8,details:"8 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-07-02": {type:"quality",km:2,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown",hr:"145-155 bpm"},
+  "2026-07-04": {type:"long",km:23,details:"23 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-07-07": {type:"easy",km:9,details:"9 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-07-09": {type:"quality",km:2,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown",hr:"145-155 bpm"},
+  "2026-07-11": {type:"long",km:24,details:"24 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-07-14": {type:"easy",km:10,details:"10 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-07-16": {type:"quality",km:2,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown",hr:"145-155 bpm"},
+  "2026-07-18": {type:"long",km:25,details:"25 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-07-21": {type:"easy",km:8,details:"8 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-07-23": {type:"quality",km:2,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown",hr:"145-155 bpm"},
+  "2026-07-25": {type:"long",km:21,details:"21 km recovery long run + hydration + gel",hr:"135-145 bpm"},
+  "2026-07-28": {type:"easy",km:9,details:"9 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-07-30": {type:"quality",km:2,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown",hr:"145-155 bpm"},
+  "2026-08-01": {type:"long",km:27,details:"27 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-08-04": {type:"easy",km:10,details:"10 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-08-06": {type:"quality",km:2,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown",hr:"145-155 bpm"},
+  "2026-08-08": {type:"long",km:28,details:"28 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-08-11": {type:"easy",km:8,details:"8 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-08-13": {type:"quality",km:2,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown",hr:"145-155 bpm"},
+  "2026-08-15": {type:"long",km:28,details:"28 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-08-18": {type:"easy",km:9,details:"9 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-08-20": {type:"quality",km:2,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown",hr:"145-155 bpm"},
+  "2026-08-22": {type:"long",km:23,details:"23 km recovery long run + hydration + gel",hr:"135-145 bpm"},
+  "2026-08-25": {type:"easy",km:8,details:"8 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-08-27": {type:"quality",km:2,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)",hr:"145-155 bpm"},
+  "2026-08-29": {type:"long",km:29,details:"29 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-09-01": {type:"easy",km:9,details:"9 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-09-03": {type:"quality",km:2,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)",hr:"145-155 bpm"},
+  "2026-09-05": {type:"long",km:30,details:"30 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-09-08": {type:"easy",km:10,details:"10 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-09-10": {type:"quality",km:2,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)",hr:"145-155 bpm"},
+  "2026-09-12": {type:"long",km:31,details:"31 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-09-15": {type:"easy",km:8,details:"8 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-09-17": {type:"quality",km:2,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)",hr:"145-155 bpm"},
+  "2026-09-19": {type:"long",km:27,details:"27 km recovery long run + hydration + gel",hr:"135-145 bpm"},
+  "2026-09-22": {type:"easy",km:9,details:"9 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-09-24": {type:"quality",km:2,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)",hr:"145-155 bpm"},
+  "2026-09-26": {type:"long",km:32,details:"32 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-09-29": {type:"easy",km:10,details:"10 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-10-01": {type:"quality",km:2,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)",hr:"145-155 bpm"},
+  "2026-10-03": {type:"long",km:32,details:"32 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-10-06": {type:"easy",km:6,details:"6 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-10-08": {type:"quality",km:0,details:"6-8 km relaxed with short strides",hr:"<145 bpm"},
+  "2026-10-10": {type:"long",km:26,details:"26 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-10-13": {type:"easy",km:7,details:"7 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-10-15": {type:"quality",km:0,details:"6-8 km relaxed with short strides",hr:"<145 bpm"},
+  "2026-10-17": {type:"long",km:20,details:"20 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-10-20": {type:"easy",km:8,details:"8 km easy aerobic run",hr:"125-140 bpm"},
+  "2026-10-22": {type:"quality",km:0,details:"6-8 km relaxed with short strides",hr:"<145 bpm"},
+  "2026-10-24": {type:"long",km:14,details:"14 km long run + hydration + gel practice",hr:"135-145 bpm"},
+  "2026-11-03": {type:"easy",km:6,details:"6 km very easy",hr:"125-135 bpm"},
+  "2026-11-05": {type:"shakeout",km:5,details:"5 km relaxed + 3 strides",hr:"<140 bpm"},
+  "2026-11-10": {type:"race",km:0,details:"Athens Marathon — target controlled sub 4h strategy",hr:"Controlled effort"},
+};
+
+var PLAN_WEEKS = [
+  {weekStart:"2026-05-04",weekEnd:"2026-05-10",totalKm:28.0,sessions:[{date:"2026-05-05",type:"easy",km:7.0,details:"7 km easy aerobic run"},{date:"2026-05-07",type:"quality",km:2.0,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown"},{date:"2026-05-09",type:"long",km:19.0,details:"19 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-05-11",weekEnd:"2026-05-17",totalKm:30.0,sessions:[{date:"2026-05-12",type:"easy",km:8.0,details:"8 km easy aerobic run"},{date:"2026-05-14",type:"quality",km:2.0,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown"},{date:"2026-05-16",type:"long",km:20.0,details:"20 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-05-18",weekEnd:"2026-05-24",totalKm:32.0,sessions:[{date:"2026-05-19",type:"easy",km:9.0,details:"9 km easy aerobic run"},{date:"2026-05-21",type:"quality",km:2.0,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown"},{date:"2026-05-23",type:"long",km:21.0,details:"21 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-05-25",weekEnd:"2026-05-31",totalKm:26.0,sessions:[{date:"2026-05-26",type:"easy",km:7.0,details:"7 km easy aerobic run"},{date:"2026-05-28",type:"quality",km:2.0,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown"},{date:"2026-05-30",type:"long",km:17.0,details:"17 km recovery long run + hydration + gel"}]},
+  {weekStart:"2026-06-01",weekEnd:"2026-06-07",totalKm:32.0,sessions:[{date:"2026-06-02",type:"easy",km:8.0,details:"8 km easy aerobic run"},{date:"2026-06-04",type:"quality",km:2.0,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown"},{date:"2026-06-06",type:"long",km:22.0,details:"22 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-06-08",weekEnd:"2026-06-14",totalKm:33.0,sessions:[{date:"2026-06-09",type:"easy",km:9.0,details:"9 km easy aerobic run"},{date:"2026-06-11",type:"quality",km:2.0,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown"},{date:"2026-06-13",type:"long",km:22.0,details:"22 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-06-15",weekEnd:"2026-06-21",totalKm:31.0,sessions:[{date:"2026-06-16",type:"easy",km:7.0,details:"7 km easy aerobic run"},{date:"2026-06-18",type:"quality",km:2.0,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown"},{date:"2026-06-20",type:"long",km:22.0,details:"22 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-06-22",weekEnd:"2026-06-28",totalKm:27.0,sessions:[{date:"2026-06-23",type:"easy",km:8.0,details:"8 km easy aerobic run"},{date:"2026-06-25",type:"quality",km:2.0,details:"2 km easy + 5 x 1 km @ 5:15-5:20/km + recovery + cooldown"},{date:"2026-06-27",type:"long",km:17.0,details:"17 km recovery long run + hydration + gel"}]},
+  {weekStart:"2026-06-29",weekEnd:"2026-07-05",totalKm:33.0,sessions:[{date:"2026-06-30",type:"easy",km:8.0,details:"8 km easy aerobic run"},{date:"2026-07-02",type:"quality",km:2.0,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown"},{date:"2026-07-04",type:"long",km:23.0,details:"23 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-07-06",weekEnd:"2026-07-12",totalKm:35.0,sessions:[{date:"2026-07-07",type:"easy",km:9.0,details:"9 km easy aerobic run"},{date:"2026-07-09",type:"quality",km:2.0,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown"},{date:"2026-07-11",type:"long",km:24.0,details:"24 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-07-13",weekEnd:"2026-07-19",totalKm:37.0,sessions:[{date:"2026-07-14",type:"easy",km:10.0,details:"10 km easy aerobic run"},{date:"2026-07-16",type:"quality",km:2.0,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown"},{date:"2026-07-18",type:"long",km:25.0,details:"25 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-07-20",weekEnd:"2026-07-26",totalKm:31.0,sessions:[{date:"2026-07-21",type:"easy",km:8.0,details:"8 km easy aerobic run"},{date:"2026-07-23",type:"quality",km:2.0,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown"},{date:"2026-07-25",type:"long",km:21.0,details:"21 km recovery long run + hydration + gel"}]},
+  {weekStart:"2026-07-27",weekEnd:"2026-08-02",totalKm:38.0,sessions:[{date:"2026-07-28",type:"easy",km:9.0,details:"9 km easy aerobic run"},{date:"2026-07-30",type:"quality",km:2.0,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown"},{date:"2026-08-01",type:"long",km:27.0,details:"27 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-08-03",weekEnd:"2026-08-09",totalKm:40.0,sessions:[{date:"2026-08-04",type:"easy",km:10.0,details:"10 km easy aerobic run"},{date:"2026-08-06",type:"quality",km:2.0,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown"},{date:"2026-08-08",type:"long",km:28.0,details:"28 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-08-10",weekEnd:"2026-08-16",totalKm:38.0,sessions:[{date:"2026-08-11",type:"easy",km:8.0,details:"8 km easy aerobic run"},{date:"2026-08-13",type:"quality",km:2.0,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown"},{date:"2026-08-15",type:"long",km:28.0,details:"28 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-08-17",weekEnd:"2026-08-23",totalKm:34.0,sessions:[{date:"2026-08-18",type:"easy",km:9.0,details:"9 km easy aerobic run"},{date:"2026-08-20",type:"quality",km:2.0,details:"2 km easy + 8 km @ marathon pace (~5:40/km) + cooldown"},{date:"2026-08-22",type:"long",km:23.0,details:"23 km recovery long run + hydration + gel"}]},
+  {weekStart:"2026-08-24",weekEnd:"2026-08-30",totalKm:39.0,sessions:[{date:"2026-08-25",type:"easy",km:8.0,details:"8 km easy aerobic run"},{date:"2026-08-27",type:"quality",km:2.0,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)"},{date:"2026-08-29",type:"long",km:29.0,details:"29 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-08-31",weekEnd:"2026-09-06",totalKm:41.0,sessions:[{date:"2026-09-01",type:"easy",km:9.0,details:"9 km easy aerobic run"},{date:"2026-09-03",type:"quality",km:2.0,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)"},{date:"2026-09-05",type:"long",km:30.0,details:"30 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-09-07",weekEnd:"2026-09-13",totalKm:43.0,sessions:[{date:"2026-09-08",type:"easy",km:10.0,details:"10 km easy aerobic run"},{date:"2026-09-10",type:"quality",km:2.0,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)"},{date:"2026-09-12",type:"long",km:31.0,details:"31 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-09-14",weekEnd:"2026-09-20",totalKm:37.0,sessions:[{date:"2026-09-15",type:"easy",km:8.0,details:"8 km easy aerobic run"},{date:"2026-09-17",type:"quality",km:2.0,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)"},{date:"2026-09-19",type:"long",km:27.0,details:"27 km recovery long run + hydration + gel"}]},
+  {weekStart:"2026-09-21",weekEnd:"2026-09-27",totalKm:43.0,sessions:[{date:"2026-09-22",type:"easy",km:9.0,details:"9 km easy aerobic run"},{date:"2026-09-24",type:"quality",km:2.0,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)"},{date:"2026-09-26",type:"long",km:32.0,details:"32 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-09-28",weekEnd:"2026-10-04",totalKm:44.0,sessions:[{date:"2026-09-29",type:"easy",km:10.0,details:"10 km easy aerobic run"},{date:"2026-10-01",type:"quality",km:2.0,details:"2 km easy + 10 km @ marathon pace (~5:35-5:40/km)"},{date:"2026-10-03",type:"long",km:32.0,details:"32 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-10-05",weekEnd:"2026-10-11",totalKm:32.0,sessions:[{date:"2026-10-06",type:"easy",km:6.0,details:"6 km easy aerobic run"},{date:"2026-10-08",type:"quality",km:0.0,details:"6-8 km relaxed with short strides"},{date:"2026-10-10",type:"long",km:26.0,details:"26 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-10-12",weekEnd:"2026-10-18",totalKm:27.0,sessions:[{date:"2026-10-13",type:"easy",km:7.0,details:"7 km easy aerobic run"},{date:"2026-10-15",type:"quality",km:0.0,details:"6-8 km relaxed with short strides"},{date:"2026-10-17",type:"long",km:20.0,details:"20 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-10-19",weekEnd:"2026-10-25",totalKm:22.0,sessions:[{date:"2026-10-20",type:"easy",km:8.0,details:"8 km easy aerobic run"},{date:"2026-10-22",type:"quality",km:0.0,details:"6-8 km relaxed with short strides"},{date:"2026-10-24",type:"long",km:14.0,details:"14 km long run + hydration + gel practice"}]},
+  {weekStart:"2026-11-02",weekEnd:"2026-11-08",totalKm:11.0,sessions:[{date:"2026-11-03",type:"easy",km:6.0,details:"6 km very easy"},{date:"2026-11-05",type:"shakeout",km:5.0,details:"5 km relaxed + 3 strides"}]},
+  {weekStart:"2026-11-09",weekEnd:"2026-11-15",totalKm:0.0,sessions:[{date:"2026-11-10",type:"race",km:0.0,details:"Athens Marathon — target controlled sub 4h strategy"}]},
+];
+
+// Legacy compat - not used with date-based plan
+var PLAN = PLAN_WEEKS.map(function(w){ return [w.sessions.filter(function(s){return s.type==='long';})[0]||{km:0}, w.sessions.filter(function(s){return s.type==='easy';})[0]||{km:0}, w.sessions.filter(function(s){return s.type==='quality';})[0]||{km:0}]; }).map(function(w){ return [w[0].km||0, w[1].km||0, w[2].km||0]; });
+
+
+// ── DATE-BASED PLAN LOOKUP ──
+function getSessionForDate(ds){
+  return PLAN_BY_DATE[ds] || null;
+}
+
+function getWorkoutDetail(ds){
+  var s = getSessionForDate(ds);
+  if(!s) return null;
+  var d = new Date(ds+'T12:00:00'), dow = d.getDay();
+  var type = s.type, details = s.details, hr = s.hr, km = s.km;
+
+  if(type === 'easy'){
+    return {
+      icon:'ico-easy', label:'Easy Run',
+      desc:'Corsa aerobica facile. Mantieni una conversazione senza affanno. Questo allenamento costruisce la base aerobica e favorisce il recupero attivo tra le sessioni dure.',
+      pace_target:'6:00–6:30/km (conversazionale)',
+      hr_target:hr,
+      chips:[{c:'chip-teal',t:'Facile'},{c:'chip-gold',t:km+' km'},{c:'chip-teal',t:'6:00–6:30/km'},{c:'chip-red',t:hr}],
+      structure:[
+        {ph:'warm-phase',n:'1',t:'Avvio',d:'Primi 5 min molto leggeri, lascia che le gambe si sveglino'},
+        {ph:'active-phase',n:'2',t:'Corpo — '+km+' km',d:details+'. Passo controllato, respiro regolare — mai al limite.'},
+        {ph:'rec-phase',n:'3',t:'Chiusura',d:'Ultimi 5 min rallenta progressivamente + stretching dinamico 5 min'}
+      ]
+    };
+  }
+
+  if(type === 'quality'){
+    var isRepeats = details.indexOf('x 1 km') >= 0;
+    var isMaraPace = details.indexOf('marathon pace') >= 0 || details.indexOf('5:40') >= 0;
+    var isTaper = details.indexOf('strides') >= 0 || details.indexOf('relaxed') >= 0;
+    var icon = isTaper ? 'ico-easy' : (isRepeats ? 'ico-intervals' : 'ico-tempo');
+    var chip_c = isTaper ? 'chip-teal' : (isRepeats ? 'chip-purple' : 'chip-red');
+    var label = isTaper ? 'Taper Session' : (isRepeats ? 'Ripetute' : 'Tempo @ Marathon Pace');
+    var struct_main = {ph:'active-phase',n:'2',t:'Lavoro principale',d:details};
+    if(isRepeats){
+      struct_main.d = details + ' — Recupero attivo tra ogni ripetuta (90 sec lento). Puoi modificare numero e passo nel menu "Modifica".';
+    } else if(isMaraPace){
+      struct_main.d = details + ' — Questo è il passo gara (sub-4h = 5:40/km). Se la FC supera 158 bpm, rallenta di 5 sec/km.';
+    }
+    return {
+      icon:icon, label:label,
+      desc: isRepeats
+        ? 'Ripetute da 1 km ad alta intensità. Migliorano la soglia anaerobica. Il recupero tra le ripetute è parte integrante dell\'allenamento — non saltarlo e non accorciarlo.'
+        : isTaper
+        ? 'Sessione leggera di taper. Mantieni il corpo sveglio senza accumulare fatica. Le gambe devono arrivare alla gara fresche.'
+        : 'Tempo run al passo maratona. L\'obiettivo sub-4h richiede sostenere 5:40/km per 42.195 km. Questo allenamento insegna al corpo esattamente quella sensazione.',
+      pace_target: isRepeats ? '5:15–5:20/km nelle ripetute' : isTaper ? '5:45–6:00/km' : '~5:40/km (passo maratona)',
+      hr_target:hr,
+      chips:[{c:chip_c,t:label},{c:'chip-gold',t:km+' km tot'},{c:'chip-red',t:hr}],
+      structure:[
+        {ph:'warm-phase',n:'1',t:'Riscaldamento',d:'2 km facile a 6:30/km + 4 allunghi di 80-100m'},
+        struct_main,
+        {ph:'rec-phase',n:'3',t:'Defaticamento',d:'1.5–2 km molto lenti + stretching gambe 10 min'}
+      ]
+    };
+  }
+
+  if(type === 'long'){
+    var isRecovery = details.indexOf('recovery') >= 0;
+    return {
+      icon:'ico-long', label:'Long Run',
+      desc: isRecovery
+        ? 'Lungo di recupero: distanza ridotta, passo libero. Serve a consolidare gli adattamenti delle settimane precedenti senza aggiungere stress. Non spingere.'
+        : 'Il lungo è il cuore della preparazione marathon. Corri a passo conversazionale. Allena il metabolismo dei grassi, la resistenza mentale e la tolleranza alla fatica. Pratica gel e idratazione esattamente come farai in gara.',
+      pace_target:'6:00–6:30/km (mai più veloce)',
+      hr_target:hr+' — max 150 bpm negli ultimi km',
+      chips:[{c:'chip-blue',t:isRecovery?'Lungo Recupero':'Lungo'},{c:'chip-gold',t:km+' km'},{c:'chip-teal',t:'6:00–6:30/km'},{c:'chip-red',t:hr}],
+      structure:[
+        {ph:'warm-phase',n:'1',t:'Avvio — 2 km',d:'Primi 2 km lentissimi (6:45–7:00/km). Non partire mai veloce nel lungo.'},
+        {ph:'active-phase',n:'2',t:'Corpo — '+(km-4)+' km',d:details+'. Gel ogni 45 min, acqua ogni 20 min. Se superi 148 bpm rallenta.'},
+        {ph:'rec-phase',n:'3',t:'Chiusura — 2 km',d:'Rallenta progressivamente. Appena finito: carbo + proteine entro 30 min, stretching completo.'}
+      ]
+    };
+  }
+
+  if(type === 'shakeout'){
+    return {
+      icon:'ico-easy', label:'Shakeout',
+      desc:'Uscita leggerissima pre-gara. Serve solo a tenere le gambe in movimento. Niente sforzo, niente obiettivi. Sorridi e goditi i giorni prima della gara.',
+      pace_target:'6:30–7:00/km — non importa il passo',
+      hr_target:hr,
+      chips:[{c:'chip-teal',t:'Shakeout pre-gara'},{c:'chip-gold',t:km+' km'},{c:'chip-teal',t:'6:30+/km'}],
+      structure:[
+        {ph:'active-phase',n:'1',t:details,d:'Corri come ti senti. 3 strides di 20 secondi alla fine per attivare le fibre veloci. Poi stop.'}
+      ]
+    };
+  }
+
+  if(type === 'race'){
+    return {
+      icon:'ico-long', label:'RACE DAY 🏛️',
+      desc:'Athens Classic Marathon. 42.195 km. Obiettivo: sub 4:00:00. Passo target: 5:38–5:41/km. Strategia: parti conservativo (5:45/km per i primi 10 km), mantieni 5:40/km fino al km 35, poi dai tutto.',
+      pace_target:'5:38–5:41/km overall — 5:45/km primi 10 km',
+      hr_target:'Controlled effort — non guardare la FC nelle prime metà gara',
+      chips:[{c:'chip-gold',t:'RACE DAY'},{c:'chip-red',t:'42.195 km'},{c:'chip-gold',t:'Sub 4:00:00'},{c:'chip-blue',t:'Atene 10 Nov'}],
+      structure:[
+        {ph:'warm-phase',n:'1',t:'0–10 km',d:'Passo 5:45/km. Conservativo. La folla ti trascina veloce — resisti. FC sotto 148 bpm.'},
+        {ph:'active-phase',n:'2',t:'10–35 km',d:'Passo 5:38–5:41/km. Ritmo gara. Gel al km 18, 28, 35. Acqua ad ogni ristoro.'},
+        {ph:'rec-phase',n:'3',t:'35–42.2 km',d:'Dai tutto. Se hai ancora energie, non avere paura. Pensa ad ogni allenamento fatto. 🏛️'}
+      ]
+    };
+  }
+  return null;
+}
+
+
+var SK='athens_sub4_v1';
+var CK='athens_sub4_comments';
+var UID=localStorage.getItem('ar_uid')||(function(){var id=Math.random().toString(36).slice(2,9);localStorage.setItem('ar_uid',id);return id;})();
+var workouts=JSON.parse(localStorage.getItem(SK)||'[]');
+var comments=JSON.parse(localStorage.getItem(CK)||'{}');
+// Migrate old data from previous versions
+(function(){
+  var old3=localStorage.getItem('athenarun_v3');
+  var old2=localStorage.getItem('athenarun_v2');
+  var oldC=localStorage.getItem('athenarun_comments');
+  if(!workouts.length&&old3) try{workouts=JSON.parse(old3);}catch(e){}
+  if(!workouts.length&&old2) try{workouts=JSON.parse(old2);}catch(e){}
+  if(!Object.keys(comments).length&&oldC) try{comments=JSON.parse(oldC);}catch(e){}
+  if(workouts.length||Object.keys(comments).length){ save();saveComm(); }
+})();
+var loadedPhotos=[];
+var selectedFeel='Bene';
+var lastAIResult=null;
+var postponed={};// {ds: newDs} — rescheduled workouts
+try{ postponed=JSON.parse(localStorage.getItem('athens_postponed')||'{}'); }catch(e){}
+function save(){ localStorage.setItem(SK,JSON.stringify(workouts)); }
+function saveComm(){ localStorage.setItem(CK,JSON.stringify(comments)); }
+function savePostponed(){ localStorage.setItem('athens_postponed',JSON.stringify(postponed)); }
+
+// ═══ NAV ═══
+function go(id,btn){
+  document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('on');});
+  document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('s-'+id).classList.add('on');
+  btn.classList.add('active');
+  if(id==='dashboard') renderDash();
+  if(id==='log') renderLog();
+  if(id==='piano') renderPiano();
+  if(id==='notifiche'){ applyNotifSettings(); renderNotifPreviews(); updateNotifUI(('Notification' in window)?Notification.permission:'default'); }
+}
+function switchTab(id,btn){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.tabcontent').forEach(function(t){t.classList.remove('on');});
+  btn.classList.add('active');
+  document.getElementById('t-'+id).classList.add('on');
+}
+
+// ═══ UTILS ═══
+function cd(){return Math.max(0,Math.ceil((MARATHON-new Date())/86400000));}
+function todayS(){return new Date().toISOString().split('T')[0];}
+function fmtD(ds){return new Date(ds+'T12:00:00').toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'2-digit'});}
+function fmtShort(ds){return new Date(ds+'T12:00:00').toLocaleDateString('it-IT',{day:'2-digit',month:'short'});}
+function getMonday(d){var dt=new Date(d),day=dt.getDay(),diff=dt.getDate()-day+(day===0?-6:1);dt.setDate(diff);return dt;}
+function weekIdx(ds){return Math.max(0,Math.floor((new Date(ds+'T12:00:00')-PLAN_START)/(7*86400000)));}
+function planKm(ds){
+  var d=new Date(ds+'T12:00:00'),dow=d.getDay();
+  var wi=Math.min(PLAN.length-1,weekIdx(ds));
+  if(dow===0) return PLAN[wi][0];
+  if(dow===2) return PLAN[wi][1];
+  if(dow===4) return PLAN[wi][2];
+  return 0;
+}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function setFeel(lbl,val){
+  document.querySelectorAll('.feel-opt').forEach(function(el){el.classList.remove('active');});
+  lbl.classList.add('active'); selectedFeel=val;
+}
+
+// ═══ DASHBOARD ═══
+function renderDash(){
+  var days=cd();
+  document.getElementById('hero-cd').textContent=days;
+  document.getElementById('cd-days').textContent=days;
+  var kmTot=workouts.reduce(function(s,w){return s+(parseFloat(w.km)||0);},0);
+  var mon=getMonday(new Date());
+  var kmW=workouts.filter(function(w){return new Date(w.data+'T12:00:00')>=mon;}).reduce(function(s,w){return s+(parseFloat(w.km)||0);},0);
+  var maxL=workouts.reduce(function(m,w){return Math.max(m,parseFloat(w.km)||0);},0);
+  document.getElementById('s-km').textContent=Math.round(kmTot);
+  document.getElementById('s-kmw').textContent='+'+kmW.toFixed(1)+' sett.';
+  document.getElementById('s-out').textContent=workouts.length;
+  document.getElementById('s-streak').textContent=calcStreak()+'🔥';
+  document.getElementById('s-long').textContent=maxL+'km';
+  var totalMs=MARATHON-PLAN_START;
+  var elapsedMs=Math.min(totalMs,Math.max(0,Date.now()-PLAN_START));
+  var pct=Math.round(elapsedMs/totalMs*100);
+  document.getElementById('prog-bar').style.width=pct+'%';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  renderWeekStrip();
+  renderUpcoming();
+  renderInsights();
+}
+function calcStreak(){
+  var dates=new Set(workouts.map(function(w){return w.data;}));
+  var streak=0,d=new Date();
+  for(var i=0;i<60;i++){if(dates.has(d.toISOString().split('T')[0]))streak++;else if(i>0)break;d.setDate(d.getDate()-1);}
+  return streak;
+}
+function renderWeekStrip(){
+  var el=document.getElementById('week-strip');el.innerHTML='';
+  var today=todayS(),mon=getMonday(new Date());
+  var DNS=['L','M','M','G','V','S','D'],tl=['—','—','Med','—','Qual','—','Lungo'];
+  for(var i=0;i<7;i++){
+    var d=new Date(mon);d.setDate(mon.getDate()+i);
+    var ds=d.toISOString().split('T')[0];
+    var dow=d.getDay();
+    var isTrain=PLAN_BY_DATE[ds]!==undefined;
+    var done=workouts.some(function(w){return w.data===ds;});
+    var dc=document.createElement('div');
+    var dtLabel=isTrain?({easy:'Facile',quality:'Qualità',long:'Lungo',shakeout:'Shakout',race:'GARA'}[PLAN_BY_DATE[ds].type]||'—'):'—';
+    dc.className='dc'+(ds===today?' today':'')+(done?' done':'')+((!isTrain&&!done)?' off':'');
+    dc.innerHTML='<div class="dn">'+DNS[i]+'</div><div class="dd">'+d.getDate()+'</div><div class="dt">'+dtLabel+'</div>';
+    el.appendChild(dc);
+  }
+}
+
+// ═══ INSIGHTS ═══
+function paceToSecs(pStr){
+  if(!pStr) return null;
+  var m = String(pStr).match(/(\d+):(\d+)/);
+  if(!m) return null;
+  return parseInt(m[1])*60 + parseInt(m[2]);
+}
+function secsToMmss(s){
+  if(!s) return '—';
+  return Math.floor(s/60)+':'+(s%60<10?'0':'')+Math.round(s%60);
+}
+function trendArrow(diff, lowerIsBetter){
+  if(Math.abs(diff) < 0.01) return {icon:'ti-minus',cls:'delta-eq',label:'='};
+  var improving = lowerIsBetter ? diff < 0 : diff > 0;
+  return improving
+    ? {icon:'ti-trending-up',   cls:'delta-up', label: (diff>0?'+':'')+diff}
+    : {icon:'ti-trending-down', cls:'delta-dn', label: (diff>0?'+':'')+diff};
+}
+
+function renderInsights(){
+  var kpisEl   = document.getElementById('insights-kpis');
+  var trendsEl = document.getElementById('insights-trends');
+  var emptyEl  = document.getElementById('insights-empty');
+  var periodEl = document.getElementById('insights-period');
+  if(!kpisEl) return;
+
+  var valid = workouts.filter(function(w){ return w.data && (parseFloat(w.km)||0) > 0; })
+                      .sort(function(a,b){ return a.data.localeCompare(b.data); });
+
+  if(valid.length < 3){
+    kpisEl.innerHTML=''; trendsEl.innerHTML='';
+    emptyEl.style.display='block'; return;
+  }
+  emptyEl.style.display='none';
+
+  // Period label
+  var first = valid[0].data, last = valid[valid.length-1].data;
+  periodEl.textContent = fmtShort(first) + ' → ' + fmtShort(last);
+
+  // Split into two halves for trend comparison
+  var half = Math.floor(valid.length/2);
+  var older = valid.slice(0, half);
+  var newer = valid.slice(half);
+
+  function avg(arr, fn){ var v=arr.map(fn).filter(function(x){return x!=null&&!isNaN(x);}); return v.length?v.reduce(function(a,b){return a+b;},0)/v.length:null; }
+
+  var avgKmOld  = avg(older, function(w){ return parseFloat(w.km)||null; });
+  var avgKmNew  = avg(newer, function(w){ return parseFloat(w.km)||null; });
+  var avgPcOld  = avg(older, function(w){ return paceToSecs(w.passo); });
+  var avgPcNew  = avg(newer, function(w){ return paceToSecs(w.passo); });
+  var avgHrOld  = avg(older, function(w){ return parseFloat(w.hr)||null; });
+  var avgHrNew  = avg(newer, function(w){ return parseFloat(w.hr)||null; });
+
+  var kmTot     = valid.reduce(function(s,w){ return s+(parseFloat(w.km)||0); }, 0);
+  var maxLong   = valid.reduce(function(m,w){ return Math.max(m,parseFloat(w.km)||0); }, 0);
+  var kmThisWk  = (function(){ var mon=getMonday(new Date()); return workouts.filter(function(w){ return new Date(w.data+'T12:00:00')>=mon; }).reduce(function(s,w){ return s+(parseFloat(w.km)||0); },0); })();
+  var compliance= (function(){
+    var planned=0,done=0;
+    Object.keys(PLAN_BY_DATE).forEach(function(ds){
+      if(ds<=last&&ds>=first){ planned++; if(workouts.some(function(w){return w.data===ds;})) done++; }
+    });
+    return planned>0?Math.round(done/planned*100):0;
+  })();
+
+  // ── KPI tiles ──
+  function kpiHTML(val, lbl, deltaVal, lowerIsBetter, unit){
+    var deltaHTML = '';
+    if(deltaVal!=null){
+      var diff = Math.round(deltaVal*10)/10;
+      var t = trendArrow(diff, lowerIsBetter);
+      deltaHTML = '<div class="ik-delta '+t.cls+'"><i class="ti '+t.icon+'" style="font-size:10px"></i> '+(diff>0?'+':'')+diff+(unit||'')+'</div>';
+    }
+    return '<div class="ins-kpi"><div class="ik-val">'+val+'</div><div class="ik-lbl">'+lbl+'</div>'+deltaHTML+'</div>';
+  }
+
+  var kmDelta  = avgKmNew!=null&&avgKmOld!=null ? avgKmNew-avgKmOld : null;
+  var hrDelta  = avgHrNew!=null&&avgHrOld!=null ? Math.round(avgHrNew-avgHrOld) : null;
+  var pcDeltaS = avgPcNew!=null&&avgPcOld!=null ? avgPcNew-avgPcOld : null;
+
+  kpisEl.innerHTML =
+    kpiHTML(Math.round(kmTot)+' km',   'Totale',        null, false, '') +
+    kpiHTML(maxLong+' km',             'Lungo max',     null, false, '') +
+    kpiHTML(compliance+'%',            'Rispetto piano', null, false, '') +
+    kpiHTML(valid.length,              'Uscite',        null, false, '');
+
+  // ── Trend bars ──
+  var rows = [];
+
+  // Passo medio trend
+  if(avgPcNew!=null){
+    var pcBar = Math.max(5, Math.min(100, Math.round((360-avgPcNew)/120*100+20))); // 5:00=100%, 7:00=0%
+    var pcArrow = pcDeltaS!=null ? (pcDeltaS<-3?'<span class="delta-up">▲ migliora</span>':pcDeltaS>3?'<span class="delta-dn">▼ rallenta</span>':'<span class="delta-eq">stabile</span>') : '';
+    rows.push({label:'Passo medio', bar:pcBar, barClass:'bar-gold', val:secsToMmss(avgPcNew)+'/km', sub:pcArrow});
+  }
+
+  // FC media trend
+  if(avgHrNew!=null){
+    var hrBar = Math.max(5, Math.min(100, Math.round((avgHrNew-100)/80*100)));
+    var hrArrow = hrDelta!=null ? (hrDelta<-2?'<span class="delta-up">▲ +efficienza</span>':hrDelta>2?'<span class="delta-dn">▼ +sforzo</span>':'<span class="delta-eq">stabile</span>') : '';
+    rows.push({label:'FC media', bar:hrBar, barClass:'bar-teal', val:Math.round(avgHrNew)+' bpm', sub:hrArrow});
+  }
+
+  // Km medi per uscita
+  if(avgKmNew!=null){
+    var avgKmBar = Math.max(5, Math.min(100, Math.round(avgKmNew/35*100)));
+    var kmArrow  = kmDelta!=null ? (kmDelta>0.5?'<span class="delta-up">▲ in crescita</span>':kmDelta<-0.5?'<span class="delta-dn">▼ in calo</span>':'<span class="delta-eq">costante</span>') : '';
+    rows.push({label:'Media per uscita', bar:avgKmBar, barClass:'bar-blue', val:Math.round(avgKmNew*10)/10+' km', sub:kmArrow});
+  }
+
+  // Volume settimanale
+  var wkBar = Math.max(5, Math.min(100, Math.round(kmThisWk/60*100)));
+  rows.push({label:'Km questa sett.', bar:wkBar, barClass:'bar-purple', val:kmThisWk.toFixed(1)+' km', sub:''});
+
+  // Pace vs target (5:41/km = 341s)
+  if(avgPcNew!=null){
+    var targetSecs = 341;
+    var diffSec = Math.round(avgPcNew - targetSecs);
+    var gapLabel = diffSec > 0
+      ? '<span class="delta-dn">+'+diffSec+'s vs target gara</span>'
+      : '<span class="delta-up">'+diffSec+'s vs target gara 🎯</span>';
+    rows.push({label:'Gap target 5:41', bar:Math.max(5,Math.min(100,100-Math.abs(diffSec)/60*100)), barClass: diffSec<=0?'bar-teal':'bar-gold', val:secsToMmss(targetSecs), sub:gapLabel});
+  }
+
+  trendsEl.innerHTML = rows.map(function(r){
+    return '<div class="trend-row">'
+      +'<div class="trend-label">'+r.label+'</div>'
+      +'<div class="trend-bar-wrap"><div class="trend-bar '+r.barClass+'" style="width:'+r.bar+'%"></div></div>'
+      +'<div class="trend-val">'+r.val+'</div>'
+      +(r.sub?'<div style="font-size:10px;min-width:80px;text-align:right">'+r.sub+'</div>':'')
+      +'</div>';
+  }).join('');
+}
+
+function renderUpcoming(){
+  var el=document.getElementById('upcoming');el.innerHTML='';
+  var count=0,today=todayS();
+  // Get upcoming sessions from PLAN_BY_DATE
+  var allDates=Object.keys(PLAN_BY_DATE).sort();
+  for(var i=0;i<allDates.length&&count<4;i++){
+    var ds=allDates[i];
+    if(ds<today) continue;
+    // check postponed
+    if(postponed[ds]) continue;
+    var done=workouts.some(function(w){return w.data===ds;});
+    if(done) continue;
+    var s=PLAN_BY_DATE[ds];
+    if(s.type==='race') continue; // show race separately
+    var detail=getWorkoutDetail(ds);
+    if(!detail) continue;
+    count++;
+    var isToday=ds===today;
+    var card=document.createElement('div');
+    card.className='wk-card'+(isToday?' today-wk':'');
+    card.onclick=(function(ds_){return function(){openWorkoutModal(ds_);};})(ds);
+    var chipsHtml=detail.chips.map(function(c){return '<span class="chip '+c.c+'">'+c.t+'</span>';}).join('');
+    var dObj=new Date(ds+'T12:00:00');
+    var dayName=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'][dObj.getDay()];
+    card.innerHTML='<div class="wk-top">'
+      +'<div class="tc-ico '+detail.icon+'"><i class="ti ti-run"></i></div>'
+      +'<div class="wk-body"><div class="wk-name">'+detail.label+'</div>'
+      +'<div class="wk-sub">'+dayName+' '+fmtShort(ds)+(isToday?' · <strong style="color:var(--gold)">Oggi</strong>':'')
+      +' · '+detail.pace_target+'</div></div>'
+      +'<div class="wk-right"><div class="wk-km">'+s.km+'<span>km</span></div>'
+      +(isToday?'<div style="margin-top:3px"><span class="wk-today-badge">Oggi</span></div>':'')
+      +'</div></div>'
+      +'<div class="wk-chips">'+chipsHtml+'<span class="chip chip-grey"><i class="ti ti-info-circle" style="font-size:11px"></i> Tocca per dettagli</span></div>';
+    el.appendChild(card);
+  }
+  if(count===0) el.innerHTML='<div class="empty-st"><i class="ti ti-check"></i><p>Ottimo lavoro! Nessun allenamento programmato nei prossimi giorni.</p></div>';
+}
+
+// ═══ WORKOUT DETAIL MODAL ═══
+var currentModalDs=null;
+function openWorkoutModal(ds){
+  currentModalDs=ds;
+  var sdata=PLAN_BY_DATE[ds]||{km:0,type:'easy',details:'',hr:''};
+  var detail=getWorkoutDetail(ds);
+  if(!detail) return;
+  var km=sdata.km,dow=new Date(ds+'T12:00:00').getDay();
+  var structHtml=detail.structure.map(function(s,idx){
+    return '<div class="struct-item '+s.ph+'">'
+      +'<div class="struct-num">'+(idx+1)+'</div>'
+      +'<div class="struct-text"><strong>'+s.t+'</strong><br>'+s.d+'</div>'
+      +'</div>';
+  }).join('');
+  var chipsHtml=detail.chips.map(function(c){return '<span class="chip '+c.c+'" style="font-size:11px">'+c.t+'</span>';}).join('');
+  document.getElementById('modal-inner').innerHTML=
+    '<div class="modal-title">'+TRAIN_NAMES[dow]+'</div>'
+    +'<div class="modal-date">'+fmtD(ds)+'</div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">'+chipsHtml+'</div>'
+    +'<div class="detail-grid">'
+    +'<div class="dg-cell gold-cell"><div class="dg-val">'+km+' km</div><div class="dg-lbl">Distanza</div></div>'
+    +'<div class="dg-cell"><div class="dg-val">'+detail.pace_target.split(' ')[0]+'</div><div class="dg-lbl">Passo target</div></div>'
+    +'<div class="dg-cell"><div class="dg-val" style="font-size:13px;font-family:Inter,sans-serif;font-weight:600">'+detail.hr_target.split('(')[0].trim()+'</div><div class="dg-lbl">FC target</div></div>'
+    +'</div>'
+    +'<div class="workout-desc">'+detail.desc+'</div>'
+    +'<div class="struct-title">Struttura allenamento</div>'
+    +structHtml
+    +'<!-- EDIT SECTION -->'
+    +'<div id="edit-struct" class="edit-struct">'
+    +'<h4>Modifica struttura</h4>'
+    +(dow===4?
+      '<div class="es-row"><span class="es-label">N° ripetute</span><input class="es-input" id="es-reps" type="number" min="1" max="20" value="'+( detail.chips[2].t.match(/\d+/)||['4'])[0]+'"><span class="es-unit">reps</span></div>'
+      +'<div class="es-row"><span class="es-label">Lunghezza</span><input class="es-input" id="es-rep-km" type="number" min="0.2" max="5" step="0.1" value="'+(detail.chips[2].t.includes('2km')?'2':'1')+'"><span class="es-unit">km</span></div>'
+      +'<div class="es-row"><span class="es-label">Recupero</span><input class="es-input" id="es-rec" type="number" min="1" max="10" value="2"><span class="es-unit">min</span></div>'
+      +'<div class="es-row"><span class="es-label">Passo target</span><input class="es-input" id="es-pace" type="text" value="4:55"><span class="es-unit">/km</span></div>'
+      :'<div class="es-row"><span class="es-label">Distanza (km)</span><input class="es-input" id="es-km" type="number" min="1" max="45" step="0.5" value="'+km+'"></div>'
+      +'<div class="es-row"><span class="es-label">Passo target</span><input class="es-input" id="es-pace2" type="text" value="'+detail.pace_target.split('–')[0].trim()+'"><span class="es-unit">/km</span></div>'
+    )
+    +'<div style="display:flex;gap:7px;margin-top:10px"><button class="btn-p" style="font-size:12px;padding:8px 14px" onclick="applyEdit()">Applica modifiche</button><button class="btn-secondary" onclick="document.getElementById(\'edit-struct\').classList.remove(\'on\')">Annulla</button></div>'
+    +'</div>'
+    +'<!-- RESCHEDULE -->'
+    +'<div id="reschedule-wrap" class="reschedule-wrap">'
+    +'<h4>Sposta allenamento</h4>'
+    +'<div class="date-pick-row"><input type="date" id="new-date" value="'+ds+'"><button class="btn-p" style="font-size:12px;padding:8px 14px" onclick="applyReschedule()">Conferma spostamento</button></div>'
+    +'<p style="font-size:11px;color:var(--ink3);margin-top:8px">L\'allenamento verrà rimosso da questa data e spostato a quella scelta.</p>'
+    +'</div>'
+    +'<div class="modal-actions">'
+    +'<button class="btn-primary" onclick="goRegisterForWorkout(\''+ds+'\',\''+TRAIN_NAMES[dow]+'\')"><i class="ti ti-device-floppy"></i> Registra allenamento</button>'
+    +'<button class="btn-secondary" onclick="document.getElementById(\'edit-struct\').classList.toggle(\'on\');document.getElementById(\'reschedule-wrap\').classList.remove(\'on\')"><i class="ti ti-edit"></i> Modifica</button>'
+    +'<button class="btn-secondary" onclick="document.getElementById(\'reschedule-wrap\').classList.toggle(\'on\');document.getElementById(\'edit-struct\').classList.remove(\'on\')"><i class="ti ti-calendar-event"></i> Sposta</button>'
+    +'</div>';
+  document.getElementById('wk-modal').classList.add('on');
+  document.getElementById('wk-modal').onclick=function(e){if(e.target===this)closeModal();};
+}
+function closeModal(){document.getElementById('wk-modal').classList.remove('on');}
+
+function applyEdit(){
+  var msg='';
+  if(currentModalDow===4){
+    var reps=document.getElementById('es-reps').value||'4';
+    var repKm=document.getElementById('es-rep-km').value||'1';
+    var rec=document.getElementById('es-rec').value||'2';
+    var pace=document.getElementById('es-pace').value||'4:55';
+    msg=reps+'x'+repKm+'km @ '+pace+'/km — recupero '+rec+' min';
+  } else {
+    var km2=document.getElementById('es-km').value||currentModalKm;
+    var pace2=document.getElementById('es-pace2').value||'6:00';
+    msg=km2+' km a passo '+pace2+'/km';
+  }
+  // save custom note for this date
+  var key='custom_'+currentModalDs;
+  localStorage.setItem(key,msg);
+  document.getElementById('edit-struct').classList.remove('on');
+  alert('Modifica salvata: '+msg);
+}
+
+function applyReschedule(){
+  var newDate=document.getElementById('new-date').value;
+  if(!newDate||newDate===currentModalDs){alert('Scegli una data diversa!');return;}
+  // Move the session to new date
+  if(PLAN_BY_DATE[currentModalDs]){
+    PLAN_BY_DATE[newDate]=PLAN_BY_DATE[currentModalDs];
+    delete PLAN_BY_DATE[currentModalDs];
+  }
+  postponed[currentModalDs]=newDate;
+  savePostponed();
+  closeModal();
+  renderUpcoming();
+  alert('Spostato al '+fmtD(newDate));
+}
+
+function goRegisterForWorkout(ds,tipo){
+  closeModal();
+  document.getElementById('f-data').value=ds;
+  var sel=document.getElementById('f-tipo');
+  for(var i=0;i<sel.options.length;i++){
+    if(sel.options[i].text.toLowerCase().includes(tipo.toLowerCase().split(' ')[0])){sel.value=sel.options[i].value;break;}
+  }
+  go('registra',document.querySelector('[onclick*="registra"]'));
+}
+
+// ═══ PHOTOS ═══
+function dropFile(e){e.preventDefault();document.getElementById('photo-drop').classList.remove('drag');addFiles(Array.from(e.dataTransfer.files).filter(function(f){return f.type.startsWith('image/');}));}
+function filesSelected(e){addFiles(Array.from(e.target.files));e.target.value='';}
+function addFiles(files){
+  if(!files.length)return;
+  var pending=files.length;
+  files.forEach(function(file){
+    var reader=new FileReader();
+    reader.onload=function(ev){loadedPhotos.push({b64:ev.target.result.split(',')[1],mt:file.type,url:ev.target.result});pending--;if(pending===0)renderPhotos();};
+    reader.readAsDataURL(file);
+  });
+}
+function renderPhotos(){
+  var grid=document.getElementById('photo-grid'),drop=document.getElementById('photo-drop');
+  var addMore=document.getElementById('add-more-wrap'),aw=document.getElementById('analyze-wrap');
+  if(!loadedPhotos.length){grid.style.display='none';drop.style.display='';addMore.style.display='none';aw.style.display='none';return;}
+  drop.style.display='none';grid.style.display='grid';
+  grid.innerHTML=loadedPhotos.map(function(p,i){return '<div class="photo-thumb"><img src="'+p.url+'" alt="foto '+(i+1)+'"><button class="rm-btn" onclick="removePhoto('+i+')"><i class="ti ti-x" style="font-size:10px"></i></button><div class="ph-n">Foto '+(i+1)+'</div></div>';}).join('');
+  addMore.style.display='';aw.style.display='';
+  document.getElementById('prefill-bar').classList.remove('on');lastAIResult=null;
+}
+function removePhoto(idx){loadedPhotos.splice(idx,1);if(!loadedPhotos.length){document.getElementById('prefill-bar').classList.remove('on');document.getElementById('ai-feedback').style.display='none';lastAIResult=null;}renderPhotos();}
+
+// ═══ AI ═══
+function runAI(){
+  if(!loadedPhotos.length)return;
+  document.getElementById('ai-loading').classList.add('on');
+  document.getElementById('analyze-wrap').style.display='none';
+  var steps=['Lettura screenshot...','Analisi dati...','Pre-compilazione...'];
+  var si=0,iv=setInterval(function(){if(si<steps.length)document.getElementById('ld-step').textContent=steps[si++];else clearInterval(iv);},1400);
+  callAI().then(function(r){clearInterval(iv);document.getElementById('ai-loading').classList.remove('on');document.getElementById('analyze-wrap').style.display='';prefillForm(r);}).catch(function(){clearInterval(iv);document.getElementById('ai-loading').classList.remove('on');document.getElementById('analyze-wrap').style.display='';});
+}
+async function callAI(){
+  var content=loadedPhotos.map(function(p){return {type:'image',source:{type:'base64',media_type:p.mt,data:p.b64}};});
+  content.push({type:'text',text:'Analizza '+loadedPhotos.length+' screenshot Apple Watch dello stesso allenamento sub-4h marathon training. Combina tutti i dati. SOLO JSON: {"tipo":"Corsa lenta/Corsa a ritmo/Lungo domenicale/Ripetute/Cross-training","km":numero_o_null,"durata_min":numero_o_null,"passo_avg":"mm:ss_o_null","fc_media":numero_o_null,"fc_max":numero_o_null,"calorie":numero_o_null,"dislivello":numero_o_null,"analisi":"2-3 frasi analisi dettagliata","punti_forza":["p1"],"da_migliorare":["c1"],"consiglio_sub4":"consiglio specifico per obiettivo sub-4h Maratona Atene 7 nov 2026"}'});
+  var resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:content}]})});
+  var data=await resp.json();
+  var txt=data.content.map(function(c){return c.text||'';}).join('');
+  return JSON.parse(txt.replace(/```json|```/g,'').trim());
+}
+function prefillForm(r){
+  lastAIResult=r;
+  if(r.tipo)setSelIfEmpty('f-tipo',r.tipo);
+  if(r.km)setIfEmpty('f-km',r.km);
+  if(r.durata_min)setIfEmpty('f-min',r.durata_min);
+  if(r.passo_avg)setIfEmpty('f-passo',r.passo_avg);
+  if(r.fc_media)setIfEmpty('f-hr',r.fc_media);
+  if(r.fc_max)setIfEmpty('f-hrmax',r.fc_max);
+  if(r.calorie)setIfEmpty('f-cal',r.calorie);
+  document.getElementById('prefill-bar').classList.add('on');
+}
+function setIfEmpty(id,v){var el=document.getElementById(id);if(el&&!el.value)el.value=v;}
+function setSelIfEmpty(id,v){var el=document.getElementById(id);if(!el||el.value)return;for(var i=0;i<el.options.length;i++){if(el.options[i].text.toLowerCase().includes(v.toLowerCase().split(' ')[0])){el.value=el.options[i].value;break;}}}
+
+// ═══ SAVE ═══
+function saveWorkout(){
+  var data=document.getElementById('f-data').value;
+  if(!data){alert('Inserisci la data!');return;}
+  var w={id:Date.now(),data:data,tipo:document.getElementById('f-tipo').value||'Corsa',km:document.getElementById('f-km').value,min:document.getElementById('f-min').value,passo:document.getElementById('f-passo').value,hr:document.getElementById('f-hr').value,hrmax:document.getElementById('f-hrmax').value,cal:document.getElementById('f-cal').value,feel:selectedFeel,note:document.getElementById('f-note').value,fromWatch:loadedPhotos.length>0};
+  workouts.push(w);workouts.sort(function(a,b){return a.data.localeCompare(b.data);});save();
+  if(lastAIResult){var r=lastAIResult;document.getElementById('ai-narr').innerHTML=r.analisi||'';document.getElementById('ai-tips').innerHTML=[].concat((r.punti_forza||[]).map(function(p){return {t:'good',i:'ti-circle-check',txt:'<strong>Punto di forza:</strong> '+p};}),(r.da_migliorare||[]).map(function(p){return {t:'warn',i:'ti-bulb',txt:'<strong>Da migliorare:</strong> '+p};}),r.consiglio_sub4?[{t:'info',i:'ti-target',txt:'<strong>Sub-4h:</strong> '+r.consiglio_sub4}]:[]).map(function(t){return '<div class="tip '+t.t+'"><i class="ti '+t.i+'"></i><span style="margin-left:6px">'+t.txt+'</span></div>';}).join('');document.getElementById('ai-feedback').style.display='';}
+  var ok=document.getElementById('save-ok');ok.style.display='block';setTimeout(function(){ok.style.display='none';},3000);
+  if(Notification.permission==='granted')new Notification('Athens Sub4',{body:w.tipo+' salvato!'});
+}
+function resetForm(){
+  ['f-data','f-km','f-min','f-passo','f-hr','f-hrmax','f-cal','f-note'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('f-tipo').value='';
+  loadedPhotos=[];lastAIResult=null;selectedFeel='Bene';renderPhotos();
+  document.getElementById('photo-drop').style.display='';
+  document.getElementById('prefill-bar').classList.remove('on');
+  document.getElementById('ai-feedback').style.display='none';
+  document.getElementById('save-ok').style.display='none';
+  document.querySelectorAll('.feel-opt').forEach(function(el){el.classList.remove('active');});
+  var opts=document.querySelectorAll('.feel-opt');if(opts[2])opts[2].classList.add('active');
+  document.getElementById('f-data').valueAsDate=new Date();
+}
+
+// ═══ BULK IMPORT ═══
+async function bulkImport(){
+  var text=document.getElementById('bulk-text').value.trim();
+  if(!text){alert('Inserisci prima gli allenamenti!');return;}
+  document.getElementById('bulk-ld').classList.add('on');
+  document.getElementById('bulk-ok').style.display='none';document.getElementById('bulk-err').style.display='none';
+  var steps=['Analisi...','Interpretazione date...','Normalizzazione...','Importazione...'];
+  var si=0,iv=setInterval(function(){if(si<steps.length)document.getElementById('bulk-step').textContent=steps[si++];else clearInterval(iv);},1300);
+  try{
+    var resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:4000,messages:[{role:'user',content:'Converti questi allenamenti running in JSON array. SOLO JSON, nessun testo.\n\nTESTO:\n'+text+'\n\nFORMATO:[{"data":"YYYY-MM-DD","tipo":"Corsa lenta/Corsa a ritmo/Lungo domenicale/Ripetute/Cross-training/Camminata","km":numero_o_null,"min":numero_o_null,"passo":"mm:ss_o_null","hr":numero_o_null,"cal":numero_o_null,"feel":"Nella norma","note":"nota"}]\n\nAnno mancante=2025. Durate tipo 1h10=70. Solo JSON array.'}]})});
+    var data=await resp.json();
+    var txt=data.content.map(function(c){return c.text||'';}).join('');
+    var arr=JSON.parse(txt.replace(/```json|```/g,'').trim());
+    clearInterval(iv);
+    var existing=new Set(workouts.map(function(w){return w.data;}));
+    var added=0;
+    arr.forEach(function(w){if(w.data&&!existing.has(w.data)){workouts.push(Object.assign({},w,{id:Date.now()+Math.random(),fromBulk:true}));existing.add(w.data);added++;}});
+    workouts.sort(function(a,b){return a.data.localeCompare(b.data);});save();
+    document.getElementById('bulk-ld').classList.remove('on');
+    var ok=document.getElementById('bulk-ok');ok.textContent='Importati '+added+' allenamenti'+(arr.length-added>0?' ('+( arr.length-added)+' duplicati ignorati)':'')+'!';ok.style.display='block';
+    document.getElementById('bulk-text').value='';
+  }catch(e){
+    clearInterval(iv);document.getElementById('bulk-ld').classList.remove('on');
+    var err=document.getElementById('bulk-err');err.textContent='Errore importazione. Riprova.';err.style.display='block';
+  }
+}
+
+// ═══ LOG ═══
+function renderLog(){
+  var el=document.getElementById('log-list'),empty=document.getElementById('log-empty'),cnt=document.getElementById('log-count');
+  if(!workouts.length){el.innerHTML='';empty.style.display='block';cnt.textContent='';return;}
+  empty.style.display='none';cnt.textContent=workouts.length+' registrati';
+  var sorted=[].concat(workouts).sort(function(a,b){return b.data.localeCompare(a.data);});
+  el.innerHTML=sorted.map(function(w){
+    var cKey='w_'+w.id,cList=comments[cKey]||[];
+    var cHtml=cList.length===0?'<div class="no-comments">Ancora nessun commento</div>':cList.map(function(c){return '<div class="comment"><div class="c-av">'+esc(c.name).slice(0,2).toUpperCase()+'</div><div class="c-bub"><div class="c-author">'+esc(c.name)+'</div><div class="c-text">'+esc(c.text)+'</div><div class="c-time">'+c.time+'</div></div></div>';}).join('');
+    return '<div class="log-item"><div class="li-head"><span class="li-type">'+esc(w.tipo)+'</span><span class="li-date">'+fmtD(w.data)+'</span></div>'
+      +'<div class="li-metrics">'+(w.km?'<div class="li-m">Dist: <span>'+w.km+' km</span></div>':'')+(w.min?'<div class="li-m">Durata: <span>'+w.min+' min</span></div>':'')+(w.passo?'<div class="li-m">Passo: <span>'+w.passo+'</span></div>':'')+(w.hr?'<div class="li-m">FC: <span>'+w.hr+' bpm</span></div>':'')+(w.cal?'<div class="li-m">Cal: <span>'+w.cal+' kcal</span></div>':'')+'<div class="li-m">Feeling: <span>'+(w.feel||'—')+'</span></div></div>'
+      +(w.note?'<div class="li-note">'+esc(w.note).slice(0,160)+'</div>':'')
+      +(w.fromWatch?'<span class="li-tag tag-watch"><i class="ti ti-device-watch"></i> Apple Watch</span>':'')
+      +(w.fromBulk?'<span class="li-tag tag-import"><i class="ti ti-upload"></i> Importato</span>':'')
+      +'<div class="comments-wrap"><div class="c-label"><i class="ti ti-message-circle"></i> Commenti ('+cList.length+')</div>'+cHtml
+      +'<div style="margin-top:8px"><div class="c-name-row"><input type="text" id="cn-'+w.id+'" placeholder="Il tuo nome"></div><div class="c-row"><input type="text" id="ct-'+w.id+'" placeholder="Commento o consiglio..." onkeydown="if(event.key===\'Enter\')addComment(\''+w.id+'\')"><button onclick="addComment(\''+w.id+'\')"><i class="ti ti-send"></i></button></div></div>'
+      +'</div></div>';
+  }).join('');
+}
+function addComment(wid){
+  var ne=document.getElementById('cn-'+wid),te=document.getElementById('ct-'+wid);
+  var name=(ne?ne.value:'').trim()||'Anonimo',text=(te?te.value:'').trim();
+  if(!text)return;
+  var key='w_'+wid;if(!comments[key])comments[key]=[];
+  comments[key].push({name:name,text:text,time:new Date().toLocaleString('it-IT',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})});
+  saveComm();renderLog();
+}
+
+// ═══ PIANO ═══
+function renderPiano(){
+  var el=document.getElementById('piano-wrap');el.innerHTML='';
+  var today=todayS();
+  var typeColors={easy:'var(--teal)',quality:'var(--purple)',long:'var(--blue)',shakeout:'var(--teal)',race:'var(--gold)'};
+  var typeLabels={easy:'Facile',quality:'Qualità',long:'Lungo',shakeout:'Shakeout',race:'GARA 🏛️'};
+  var dayShort=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
+
+  PLAN_WEEKS.forEach(function(wk,wi){
+    var wStart=wk.weekStart, wEnd=wk.weekEnd;
+    // Determine if current week
+    var isCurr = today >= wStart && today <= wEnd;
+    var isPast = wEnd < today;
+    var isLast = wi===PLAN_WEEKS.length-1;
+
+    var cells=wk.sessions.map(function(s){
+      var done=workouts.some(function(w){return w.data===s.date;});
+      var isToday=s.date===today;
+      var dObj=new Date(s.date+'T12:00:00');
+      var dName=dayShort[dObj.getDay()]+' '+dObj.getDate();
+      return '<div class="pwd'+(done?' done-wk':'')+(isCurr?' curr-wk':'')+(isToday?' today-wk-cell':'')+'" style="cursor:pointer" onclick="openWorkoutModal(\''+s.date+'\')">'
+        +'<div class="pdn">'+dName+'</div>'
+        +'<div class="pdk" style="color:'+typeColors[s.type]+'">'+s.km+'km'+(done?' ✓':'')+'</div>'
+        +'<div class="pdt">'+typeLabels[s.type]+'</div>'
+        +'</div>';
+    }).join('');
+
+    var div=document.createElement('div');
+    div.className='pw';
+    if(isPast) div.style.opacity='0.42';
+
+    // Week date range label
+    var wStartD=new Date(wStart+'T12:00:00'), wEndD=new Date(wEnd+'T12:00:00');
+    var wLabel=wStartD.toLocaleDateString('it-IT',{day:'2-digit',month:'short'})+' – '+wEndD.toLocaleDateString('it-IT',{day:'2-digit',month:'short'});
+
+    div.innerHTML='<div class="pw-h" style="'+(isCurr?'border-left:3px solid var(--gold);padding-left:8px;':'')+'">'
+      +'<span style="'+(isCurr?'color:var(--ink);font-weight:700':'')+'">Sett. '+(wi+1)+(isLast?' 🏁':'')+' · '+wLabel+'</span>'
+      +(isCurr?'<span class="pw-curr-label">← sei qui</span>':'<span>'+wk.totalKm+' km</span>')
+      +'</div>'
+      +'<div class="pw-g">'+cells+'</div>';
+    el.appendChild(div);
+    // Spacer between weeks
+    if(isCurr){
+      div.style.background='var(--gold-bg)';
+      div.style.border='1px solid var(--gold-border)';
+      div.style.borderRadius='var(--r-md)';
+      div.style.padding='8px';
+      div.style.marginBottom='12px';
+    }
+  });
+  // Scroll current week into view after render
+  setTimeout(function(){
+    var curr=el.querySelector('[style*="gold-bg"]');
+    if(curr) curr.scrollIntoView({behavior:'smooth',block:'center'});
+  },100);
+}
+
+// ═══ SHARE ═══
+function buildLink(){
+  var p={workouts:workouts,comments:comments,athlete:localStorage.getItem('ar_name')||'Atleta',id:UID};
+  try{return location.href.split('?')[0]+'?view='+btoa(unescape(encodeURIComponent(JSON.stringify(p))));}catch(e){return location.href;}
+}
+function openShare(){
+  var link=buildLink();
+  document.getElementById('sh-url-in').value=link;document.getElementById('sh-url-disp').textContent=link;
+  document.getElementById('sh-km').textContent=Math.round(workouts.reduce(function(s,w){return s+(parseFloat(w.km)||0);},0));
+  document.getElementById('sh-out').textContent=workouts.length;document.getElementById('sh-cd').textContent=cd();
+  document.getElementById('share-modal').classList.add('on');
+}
+function closeShare(){document.getElementById('share-modal').classList.remove('on');}
+function copyLink(){navigator.clipboard.writeText(document.getElementById('sh-url-in').value).then(function(){document.querySelector('.copy-btn').innerHTML='<i class="ti ti-check"></i> Copiato!';setTimeout(function(){document.querySelector('.copy-btn').innerHTML='<i class="ti ti-copy"></i> Copia';},2200);});}
+
+// ═══ VIEWER MODE ═══
+function checkViewer(){
+  var p=new URLSearchParams(location.search).get('view');if(!p)return;
+  try{
+    var d=JSON.parse(decodeURIComponent(escape(atob(p))));
+    workouts=d.workouts||[];
+    var sc=d.comments||{};Object.keys(sc).forEach(function(k){if(!comments[k])comments[k]=sc[k];});
+    document.getElementById('vbanner').classList.add('on');
+    document.getElementById('vname').textContent=d.athlete||'Atleta';
+    document.getElementById('athlete-disp').textContent=d.athlete||'Atleta';
+    document.querySelectorAll('.nb').forEach(function(b){if(b.textContent.trim().match(/Registra|Notifiche/))b.style.display='none';});
+    document.querySelector('.btn-share').style.display='none';
+  }catch(e){}
+}
+
+// ═══ NOTIFICATIONS ENGINE ═══
+var NK = 'athens_notif_settings';
+var scheduledTimers = [];
+
+function loadNotifSettings(){
+  try{ return JSON.parse(localStorage.getItem(NK)||'{}'); }catch(e){ return {}; }
+}
+function saveNotifSettings(){
+  var s = {
+    eveTime:  document.getElementById('notif-eve-time').value,
+    eveOn:    document.getElementById('notif-eve-on').checked,
+    recapTime:document.getElementById('notif-recap-time').value,
+    recapOn:  document.getElementById('notif-recap-on').checked,
+    mornTime: document.getElementById('notif-morn-time').value,
+    mornOn:   document.getElementById('notif-morn-on').checked
+  };
+  localStorage.setItem(NK, JSON.stringify(s));
+  scheduleAllNotifs();
+}
+
+function applyNotifSettings(){
+  var s = loadNotifSettings();
+  if(s.eveTime)   document.getElementById('notif-eve-time').value   = s.eveTime;
+  if(s.recapTime) document.getElementById('notif-recap-time').value = s.recapTime;
+  if(s.mornTime)  document.getElementById('notif-morn-time').value  = s.mornTime;
+  if(s.eveOn  ===false) document.getElementById('notif-eve-on').checked   = false;
+  if(s.recapOn===false) document.getElementById('notif-recap-on').checked = false;
+  if(s.mornOn ===false) document.getElementById('notif-morn-on').checked  = false;
+}
+
+function reqNotif(){
+  if(!('Notification' in window)){
+    document.getElementById('notif-btn').textContent = 'Non supportato';
+    return;
+  }
+  Notification.requestPermission().then(function(p){
+    updateNotifUI(p);
+    if(p==='granted') scheduleAllNotifs();
+  });
+}
+
+function updateNotifUI(p){
+  var granted = p === 'granted';
+  document.getElementById('notif-perm-ok').style.display   = granted ? 'flex' : 'none';
+  document.getElementById('notif-perm-deny').style.display = (p==='denied') ? 'flex' : 'none';
+  document.getElementById('notif-btn').style.display       = granted ? 'none' : '';
+  document.getElementById('notif-test-btn').style.display  = granted ? '' : 'none';
+}
+
+// ── Build notification text ──
+function buildEveningMessage(){
+  // Find next training session from tomorrow
+  var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  var tStr = tomorrow.toISOString().split('T')[0];
+  // Look ahead 7 days for next session
+  for(var i=0; i<7; i++){
+    var d = new Date(tomorrow); d.setDate(tomorrow.getDate()+i);
+    var ds = d.toISOString().split('T')[0];
+    var s = PLAN_BY_DATE[ds];
+    if(!s) continue;
+    var done = workouts.some(function(w){ return w.data===ds; });
+    if(done) continue;
+    var detail = getWorkoutDetail(ds);
+    if(!detail) continue;
+    var dayNames = ['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+    var dayName = i===0 ? 'Domani' : dayNames[d.getDay()];
+    var title = 'Athens Sub4 · ' + dayName + ' è giorno di allenamento 🏃';
+    var body = detail.label + ' — ' + s.km + ' km\n'
+      + 'Passo: ' + detail.pace_target + '\n'
+      + 'FC: ' + detail.hr_target + '\n'
+      + s.details;
+    return {title:title, body:body, ds:ds, dayName:dayName, detail:detail, s:s};
+  }
+  return null;
+}
+
+function buildWeeklyRecap(){
+  var mon = getMonday(new Date());
+  var sun = new Date(mon); sun.setDate(mon.getDate()+6);
+  var weekWorkouts = workouts.filter(function(w){
+    var d = new Date(w.data+'T12:00:00');
+    return d >= mon && d <= sun;
+  });
+  var kmW = weekWorkouts.reduce(function(s,w){ return s+(parseFloat(w.km)||0); }, 0);
+  var uscite = weekWorkouts.length;
+  // Planned sessions this week
+  var planned = 0;
+  for(var i=0; i<7; i++){
+    var d = new Date(mon); d.setDate(mon.getDate()+i);
+    var ds = d.toISOString().split('T')[0];
+    if(PLAN_BY_DATE[ds]) planned++;
+  }
+  // Next week preview
+  var nextMon = new Date(mon); nextMon.setDate(mon.getDate()+7);
+  var nextSessions = [];
+  for(var j=0; j<7; j++){
+    var nd = new Date(nextMon); nd.setDate(nextMon.getDate()+j);
+    var nds = nd.toISOString().split('T')[0];
+    var ns = PLAN_BY_DATE[nds];
+    if(ns) nextSessions.push(ns.km+' km ' + ns.type);
+  }
+  var kmTot = Math.round(workouts.reduce(function(s,w){ return s+(parseFloat(w.km)||0); }, 0));
+  var streak = calcStreak();
+  var title = 'Athens Sub4 · Recap settimanale 📊';
+  var body = 'Questa settimana: ' + uscite + '/' + planned + ' uscite · ' + kmW.toFixed(1) + ' km\n'
+    + 'Totale prog.: ' + kmTot + ' km · Streak: ' + streak + ' giorni 🔥\n'
+    + (nextSessions.length ? 'Prossima settimana: ' + nextSessions.join(', ') : '');
+  return {title:title, body:body, kmW:kmW, uscite:uscite, planned:planned, kmTot:kmTot, streak:streak};
+}
+
+function buildMorningMessage(){
+  var today = todayS();
+  var s = PLAN_BY_DATE[today];
+  if(!s) return null;
+  var done = workouts.some(function(w){ return w.data===today; });
+  if(done) return null;
+  var detail = getWorkoutDetail(today);
+  if(!detail) return null;
+  return {
+    title: 'Athens Sub4 · Allenamento oggi 💪',
+    body: detail.label + ' — ' + s.km + ' km\n' + 'Passo target: ' + detail.pace_target + '\n' + s.details
+  };
+}
+
+// ── Scheduling engine ──
+function msUntil(hhmm){
+  // returns ms until next occurrence of HH:MM (today if future, tomorrow if past)
+  var parts = hhmm.split(':');
+  var h = parseInt(parts[0]), m = parseInt(parts[1]);
+  var now = new Date();
+  var target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
+  if(target <= now) target.setDate(target.getDate()+1);
+  return target - now;
+}
+
+function scheduleAllNotifs(){
+  // Clear existing timers
+  scheduledTimers.forEach(function(t){ clearTimeout(t); });
+  scheduledTimers = [];
+  if(Notification.permission !== 'granted') return;
+
+  var s = loadNotifSettings();
+  var eveTime   = s.eveTime   || '20:30';
+  var recapTime = s.recapTime || '21:00';
+  var mornTime  = s.mornTime  || '07:00';
+  var eveOn     = s.eveOn   !== false;
+  var recapOn   = s.recapOn !== false;
+  var mornOn    = s.mornOn  !== false;
+
+  // Evening reminder (every day — fires if tomorrow has session)
+  if(eveOn){
+    var msEve = msUntil(eveTime);
+    var tEve = setTimeout(function(){
+      var msg = buildEveningMessage();
+      if(msg) new Notification(msg.title, {body:msg.body, icon:'🏛️', tag:'athens-eve'});
+      // Re-schedule for next day
+      scheduledTimers.push(setTimeout(function(){ scheduleAllNotifs(); }, 500));
+    }, msEve);
+    scheduledTimers.push(tEve);
+  }
+
+  // Morning reminder (only if today has session)
+  if(mornOn){
+    var todaySession = PLAN_BY_DATE[todayS()];
+    if(todaySession){
+      var msMorn = msUntil(mornTime);
+      if(msMorn > 0){
+        var tMorn = setTimeout(function(){
+          var msg = buildMorningMessage();
+          if(msg) new Notification(msg.title, {body:msg.body, icon:'🏃', tag:'athens-morn'});
+        }, msMorn);
+        scheduledTimers.push(tMorn);
+      }
+    }
+  }
+
+  // Weekly recap (Sunday only)
+  if(recapOn){
+    var now = new Date();
+    var isSunday = now.getDay() === 0;
+    if(isSunday){
+      var msRecap = msUntil(recapTime);
+      var tRecap = setTimeout(function(){
+        var recap = buildWeeklyRecap();
+        new Notification(recap.title, {body:recap.body, icon:'📊', tag:'athens-recap'});
+      }, msRecap);
+      scheduledTimers.push(tRecap);
+    }
+  }
+}
+
+function sendTestNotif(){
+  if(Notification.permission !== 'granted'){ alert('Attiva prima le notifiche!'); return; }
+  // Test evening
+  var eveMsg = buildEveningMessage();
+  if(eveMsg){
+    setTimeout(function(){
+      new Notification(eveMsg.title, {body:eveMsg.body, icon:'🏛️', tag:'test-eve'});
+    }, 500);
+  } else {
+    new Notification('Athens Sub4 · Nessun allenamento domani', {body:'Goditi il riposo! Il prossimo allenamento è tra qualche giorno.', tag:'test-eve'});
+  }
+  // Test recap after 2s
+  setTimeout(function(){
+    var recap = buildWeeklyRecap();
+    new Notification(recap.title, {body:recap.body, icon:'📊', tag:'test-recap'});
+  }, 2000);
+  // Test morning after 4s
+  setTimeout(function(){
+    var morn = buildMorningMessage();
+    if(morn) new Notification(morn.title, {body:morn.body, icon:'🏃', tag:'test-morn'});
+  }, 4000);
+}
+
+function renderNotifPreviews(){
+  var eveMsg  = buildEveningMessage();
+  var recap   = buildWeeklyRecap();
+  var epEl    = document.getElementById('notif-eve-preview');
+  var rpEl    = document.getElementById('notif-recap-preview');
+  if(epEl){
+    if(eveMsg){
+      epEl.innerHTML = '<strong style="color:var(--ink)">' + eveMsg.title + '</strong><br>'
+        + eveMsg.body.replace(/\n/g,'<br>');
+    } else {
+      epEl.innerHTML = '<span style="color:var(--ink3);font-style:italic">Nessun allenamento programmato nei prossimi giorni</span>';
+    }
+  }
+  if(rpEl && recap){
+    rpEl.innerHTML = '<strong style="color:var(--ink)">' + recap.title + '</strong><br>'
+      + recap.body.replace(/\n/g,'<br>');
+  }
+}
+
+// ═══ INIT ═══
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('f-data').valueAsDate=new Date();
+  checkViewer();
+  renderDash();
+  // Notifications setup
+  applyNotifSettings();
+  if('Notification' in window){
+    updateNotifUI(Notification.permission);
+    if(Notification.permission==='granted') scheduleAllNotifs();
+  }
+  renderNotifPreviews();
+});
+</script>
+</body>
+</html>
